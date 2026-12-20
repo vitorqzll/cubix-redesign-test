@@ -1,0 +1,57 @@
+:root {
+  --gap: #E0E3E9;
+  --gray-medium: #cfcfcf;
+  --content: #FFFFFF;
+  --gray-light: #EEEFF3;
+  --green-main: #199E01;
+  --gree-sub: #22ff00;
+  --green-bsub: #E5FAE2;
+}
+
+.brand {
+  font-size: 26px;
+  padding: 0 10px;
+}
+
+.navigation {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-evenly;
+  height: 100%;
+}
+
+.navigation a {
+  display: flex;
+  position: relative;
+  align-items: center;
+  min-height: 44px;
+}
+
+.navigation a img {
+    position: absolute;
+    width: 70%;
+    height: 70%;
+    transition: opacity 0.2s, transform 0.3s;
+}
+
+.navigation a img.inactive {
+    opacity: 1;
+    transform: scale(0.85);
+}
+
+.navigation a img.active {
+    opacity: 0;
+}
+
+.navigation a.active img.inactive {
+    opacity: 0;
+}
+
+.app-shell .sidebar .navigation a.active {
+    background-color: var(--gray-medium);
+}
+
+.navigation a.active img.active {
+    opacity: 1;
+    transform: scale(1.1);
+}

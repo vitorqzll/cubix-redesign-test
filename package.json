@@ -1,0 +1,8 @@
+{
+  "name": "cubix-redesign-base",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test"
+  }
+}

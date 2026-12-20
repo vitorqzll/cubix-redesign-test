@@ -1,0 +1,199 @@
+<section class="page page--eventos-evento navigation-page activity-page" data-page="eventos-evento">
+  <div class="topbar" data-menu="eventos"></div>
+  <a class="back" href="#eventos" data-publication-back>Voltar</a>
+
+  <!-- Um único cenário: fundo, cabeçalho, recompensas e ações. -->
+  <div class="content event-scene" data-publication-detail>
+    <img class="event-background" data-event-background alt="" hidden>
+
+    <div class="event-header">
+      <span class="event-time" data-event-time></span>
+      <div class="header-right">
+        <span class="fragment-wallet" data-event-wallet hidden role="status">
+          <strong data-fragments></strong> fragmentos
+        </span>
+        <button class="info-button" type="button" data-event-info aria-label="Informações do evento" aria-haspopup="dialog" aria-controls="event-info-dialog">
+          <img src="./assets/icons/event-info.svg" alt="">
+        </button>
+      </div>
+    </div>
+
+    <!-- Roleta: 12 recompensas ao redor do destaque. -->
+    <section class="event-activity" data-event-type="wheel" hidden>
+      <div class="wheel-board" data-wheel>
+        <div class="wheel-center">
+          <div class="featured-prize">
+            <span class="reward-art" data-featured-art aria-hidden="true"></span>
+            <h2 data-featured-title></h2>
+          </div>
+          <span class="note" data-spin-count>1/1 giro</span>
+        </div>
+        <template data-wheel-item>
+          <div class="reward-card wheel-item">
+            <span class="reward-art" data-art aria-hidden="true"></span>
+            <strong data-reward-name></strong>
+          </div>
+        </template>
+      </div>
+
+      <div class="wheel-action">
+        <div class="spin-controls">
+          <button class="event-button" type="button" data-event-action="spin">Girar</button>
+          <label class="skip-animation">
+            <input type="checkbox" data-skip-animation>
+            Pular animação
+          </label>
+        </div>
+        <p class="note" data-wheel-result role="status"></p>
+      </div>
+    </section>
+
+    <!-- Missões. -->
+    <section class="event-activity" data-event-type="missions" hidden>
+      <div class="progress-line">
+        <strong data-mission-count></strong>
+        <progress class="event-progress" data-mission-overall max="6" value="0" aria-label="Etapas resgatadas"></progress>
+      </div>
+      <div class="mission-layout">
+        <div class="mission-map" data-missions>
+          <template data-mission-template>
+            <button class="mission-node" type="button" data-event-action="select-mission" aria-pressed="false">
+              <span class="node-circle" data-node-content></span>
+              <span data-mission-name></span>
+            </button>
+          </template>
+        </div>
+        <div class="mission-detail">
+          <h2 data-task-title></h2>
+          <p data-task-description></p>
+          <div class="progress-line">
+            <div class="activity-heading">
+              <span class="note">Progresso</span>
+              <strong data-task-progress></strong>
+            </div>
+            <progress class="event-progress" data-task-bar max="1" value="0" aria-label="Progresso da missão"></progress>
+          </div>
+          <div class="reward-mini">
+            <span class="reward-art" data-mission-art aria-hidden="true"></span>
+            <div>
+              <small class="note">Recompensa</small>
+              <h3 data-mission-reward></h3>
+            </div>
+          </div>
+          <button class="event-button" type="button" data-event-action="claim-mission">Resgatar</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Check-in diário. -->
+    <section class="event-activity" data-event-type="daily" hidden>
+      <div class="progress-line">
+        <strong data-daily-count></strong>
+        <progress class="event-progress" data-daily-bar max="7" value="0" aria-label="Dias resgatados"></progress>
+      </div>
+      <div class="daily-layout">
+        <div class="daily-grid" data-days>
+          <template data-day-template>
+            <div class="reward-card">
+              <span class="reward-status" data-day-number></span>
+              <span class="reward-art" data-art aria-hidden="true"></span>
+              <strong data-reward-name></strong>
+              <span class="reward-feedback" data-day-status></span>
+            </div>
+          </template>
+        </div>
+        <div class="reward-card final-day locked" data-final-day>
+          <span class="reward-status" data-final-label>Dia 7</span>
+          <span class="reward-art" data-final-art aria-hidden="true"></span>
+          <div>
+            <h3>Grande prêmio</h3>
+            <strong data-final-reward></strong>
+          </div>
+          <span class="reward-feedback" data-final-status></span>
+        </div>
+      </div>
+      <div class="activity-footer">
+        <button class="event-button" type="button" data-event-action="claim-daily">Resgatar</button>
+      </div>
+    </section>
+
+    <!-- Coleta e troca. O saldo faz parte do cabeçalho do cenário. -->
+    <section class="event-activity" data-event-type="exchange" hidden>
+      <div class="exchange-grid" data-shop>
+        <template data-shop-template>
+          <div class="reward-card shop-item">
+            <span class="reward-art" data-art aria-hidden="true"></span>
+            <strong data-reward-name></strong>
+            <button class="event-button small-button" type="button" data-event-action="exchange"></button>
+          </div>
+        </template>
+      </div>
+    </section>
+
+    <!-- Desafio coletivo. -->
+    <section class="event-activity" data-event-type="community" hidden>
+      <div class="progress-line">
+        <div class="activity-heading">
+          <div>
+            <strong class="community-score" data-community-score></strong>
+            <span class="note" data-community-goal></span>
+          </div>
+          <span data-community-percent></span>
+        </div>
+        <progress class="event-progress community-bar" data-community-bar max="1" value="0" aria-label="Progresso coletivo"></progress>
+      </div>
+      <div class="milestone-grid" data-milestones>
+        <template data-milestone-template>
+          <div class="reward-card">
+            <span class="reward-status" data-milestone-points></span>
+            <span class="reward-art" data-art aria-hidden="true"></span>
+            <strong data-reward-name></strong>
+            <button class="event-button small-button" type="button" data-event-action="claim-community">Resgatar</button>
+          </div>
+        </template>
+      </div>
+      <div class="activity-footer community-footer">
+        <p class="note" role="status">Contribuição: <span data-community-personal></span></p>
+        <button class="event-button" type="button" data-event-action="contribute">Simular +200</button>
+      </div>
+    </section>
+
+    <!-- Progressão permanente. -->
+    <section class="event-activity" data-event-type="journey" hidden>
+      <div class="progress-line">
+        <div class="activity-heading">
+          <h2 class="journey-heading" data-journey-level></h2>
+          <span class="note" data-journey-xp></span>
+        </div>
+        <progress class="event-progress" data-journey-bar max="1" value="0" aria-label="Progresso do nível"></progress>
+      </div>
+      <div class="journey-grid" data-journey>
+        <template data-journey-template>
+          <div class="journey-stage">
+            <span class="journey-level" data-level></span>
+            <button class="reward-card" type="button" data-event-action="select-journey" aria-pressed="false">
+              <span class="reward-art" data-art aria-hidden="true"></span>
+              <strong data-reward-name></strong>
+              <span class="reward-feedback" data-journey-status></span>
+            </button>
+          </div>
+        </template>
+      </div>
+      <div class="activity-footer">
+        <button class="event-button" type="button" data-event-action="claim-journey">Resgatar</button>
+      </div>
+    </section>
+
+    <!-- Diálogo nativo: somente as informações e regras deste evento. -->
+    <dialog class="event-info" id="event-info-dialog" aria-labelledby="event-info-title">
+      <div class="info-heading">
+        <h2 id="event-info-title" data-info-title></h2>
+        <button class="close-info" type="button" data-close-info aria-label="Fechar informações">×</button>
+      </div>
+      <p data-info-description></p>
+      <h3>Como funciona</h3>
+      <ul data-info-rules></ul>
+    </dialog>
+  </div>
+  <p class="empty" data-publication-empty hidden>Publicação não encontrada.</p>
+</section>

@@ -1,0 +1,23 @@
+STARBLOCKY — CHAT / CONVERSAS
+
+1. Extraia este ZIP na raiz do projeto (mesma pasta do index.html).
+2. Aceite substituir os arquivos que aparecem no ZIP.
+3. Abra o Live Server e navegue para #chat. Se necessário, Ctrl+F5.
+
+Escopo: Conversas, mensagens diretas, grupos e clã. Amizades e Clãs
+continuam como estavam no projeto. A header, sidebar global, outras páginas
+e o roteador não foram substituídos. O patch usa o back.svg já instalado
+no patch anterior de detalhes de jogos.
+
+A interface é apenas uma demonstração local. Não conecta à produção
+do Cubix, não envia denúncias, convites ou mensagens a jogadores reais.
+Os nomes, estados de presença, leituras e status de envio são fictícios.
+Ações, rascunhos e histórico usam armazenamento local do navegador;
+imagens pequenas são persistidas quando houver espaço. Se a cota acabar,
+o histórico conserva o texto e as imagens ficam disponíveis na sessão.
+Para reiniciar a demonstração, remova a chave
+starblocky:conversations:v1 do localStorage no DevTools.
+
+Para validar: npm test (Node.js). O patch foi testado em Chromium
+com nove dimensões entre 320x568 e 1920x900, incluindo tablet
+vertical e horizontal. Teclado virtual de aparelho real não foi testado.

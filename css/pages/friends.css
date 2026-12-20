@@ -1,0 +1,714 @@
+/* Amizades */
+
+.app-shell .app-content:has(> .sb-friends) {
+    padding: 0;
+    overflow: hidden;
+}
+
+.sb-friends {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    min-height: 0;
+    color: #141414;
+
+    [hidden] {
+        display: none !important;
+    }
+
+    a {
+        color: inherit;
+        text-decoration: none;
+    }
+
+    button, summary {
+        cursor: pointer;
+    }
+
+    button:disabled {
+        opacity: 0.55;
+        cursor: default;
+    }
+
+    a:focus-visible, button:focus-visible, summary:focus-visible, input:focus-visible {
+        outline: 2px solid var(--green-main);
+        outline-offset: 2px;
+    }
+}
+
+:where(.sb-friends) button,
+:where(.sb-friends) input {
+    color: inherit;
+    font: inherit;
+}
+
+.friends-layout {
+    display: flex;
+    flex: 1;
+    min-height: 0;
+    min-width: 0;
+    width: 100%;
+    background-color: var(--content);
+}
+
+.friends-navigation {
+    padding-bottom: 12px;
+    overflow-y: auto;
+}
+
+.friends-options {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 10px 14px;
+
+    a {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        min-height: 44px;
+        padding: 9px 12px;
+        border-radius: 10px;
+        font-size: 16px;
+        font-weight: 600;
+
+        > span:first-child {
+            flex: 1;
+        }
+
+        &:hover, &[aria-current="page"] {
+            background-color: var(--gray-light);
+        }
+    }
+}
+
+.friends-arrow {
+    display: none;
+    width: 20px;
+    height: 20px;
+    transform: rotate(180deg);
+}
+
+.friends-count {
+    min-width: 20px;
+    padding: 2px 6px;
+    border-radius: 20px;
+    background-color: var(--green-main);
+    color: white;
+    font-size: 12px;
+    text-align: center;
+}
+
+.friends-content {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    min-width: 0;
+    min-height: 0;
+    padding: 18px 24px;
+    overflow-y: auto;
+}
+
+.friends-heading {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 0 0 14px;
+
+    h1 {
+        margin: 0;
+        font-size: 24px;
+        font-weight: 600;
+        line-height: 1.3;
+    }
+
+    small {
+        padding-left: 8px;
+        color: #686b70;
+        font-size: 16px;
+        font-weight: 400;
+    }
+
+    .friends-back {
+        display: none;
+    }
+}
+
+.friends-rows {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    width: 100%;
+    min-width: 0;
+}
+
+.friends-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+    min-height: 70px;
+    padding: 8px 4px;
+    border-radius: 10px;
+
+    &:hover {
+        background-color: #f7f8fa;
+    }
+}
+
+.friends-person {
+    display: flex;
+    flex: 1;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+}
+
+.friends-identity {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+
+    strong, small {
+        display: block;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+
+    strong {
+        font-size: 16px;
+        font-weight: 600;
+    }
+
+    small {
+        color: #686b70;
+        font-size: 13px;
+    }
+}
+
+.friends-actions {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    gap: 8px;
+}
+
+.sb-friends .friends-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 38px;
+    padding: 7px 16px;
+    border: none;
+    border-radius: 9px;
+    background-color: var(--gray-light);
+    font-size: 14px;
+    font-weight: 600;
+    text-align: center;
+    white-space: nowrap;
+
+    &:hover:not(:disabled) {
+        background-color: var(--gap);
+    }
+
+    &.primary {
+        background-color: var(--green-main);
+        color: white;
+
+        &:hover:not(:disabled) {
+            background-color: #178c01;
+        }
+    }
+}
+
+.friends-more {
+    position: relative;
+
+    summary {
+        display: grid;
+        place-items: center;
+        width: 38px;
+        height: 38px;
+        border-radius: 8px;
+        list-style: none;
+
+        &::-webkit-details-marker {
+            display: none;
+        }
+
+        &:hover {
+            background-color: var(--gray-light);
+        }
+
+        img {
+            width: 20px;
+            height: 20px;
+        }
+    }
+}
+
+.friends-more-menu {
+    position: absolute;
+    top: 100%;
+    right: 0;
+    z-index: 5;
+    min-width: 146px;
+    padding: 5px;
+    background-color: var(--content);
+    border: 1px solid var(--gap);
+    border-radius: 10px;
+    box-shadow: 0 4px 12px #0002;
+
+    button {
+        width: 100%;
+        background-color: transparent;
+        color: #b82323;
+    }
+}
+
+/* Pedidos, pesquisa e criação de grupos */
+
+.friends-request-section {
+    padding-bottom: 16px;
+
+    h2 {
+        margin: 0 0 8px;
+        font-size: 18px;
+        font-weight: 600;
+
+        small {
+            color: #686b70;
+            font-size: 13px;
+            font-weight: 400;
+        }
+    }
+}
+
+.friends-search {
+    display: none;
+    align-items: center;
+    gap: 9px;
+    min-height: 42px;
+    padding: 0 12px;
+    margin-bottom: 10px;
+    background-color: var(--gray-light);
+    border-radius: 10px;
+
+    img {
+        width: 20px;
+        height: 20px;
+    }
+
+    input {
+        width: 100%;
+        min-width: 0;
+        background: transparent;
+        border: none;
+        outline-offset: 0;
+        padding: 9px 0;
+    }
+}
+
+.friends-group-form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+
+    > label {
+        font-size: 15px;
+        font-weight: 600;
+    }
+
+    > input {
+        width: 100%;
+        max-width: 540px;
+        min-height: 44px;
+        padding: 10px 12px;
+        border: none;
+        border-radius: 10px;
+        background-color: var(--gray-light);
+    }
+
+    > button {
+        align-self: flex-start;
+        min-height: 44px;
+        margin-top: 8px;
+    }
+}
+
+.friends-choice {
+    cursor: pointer;
+
+    input {
+        width: 21px;
+        height: 21px;
+        margin: 0 5px;
+        accent-color: var(--green-main);
+        cursor: pointer;
+    }
+}
+
+.friends-empty, .friends-hint, .friends-pending, .friends-status {
+    color: #686b70;
+    font-size: 14px;
+    margin: 6px 0;
+}
+
+.friends-status {
+    color: #167400;
+    padding: 8px 0;
+}
+
+/* Confirmação de remoção e desbloqueio */
+
+.friends-dialog {
+    width: 360px;
+    max-width: 92%;
+    padding: 20px;
+    border: 1px solid var(--gap);
+    border-radius: 14px;
+    background-color: var(--content);
+    color: #141414;
+
+    &::backdrop {
+        background-color: #0006;
+    }
+
+    h2 {
+        margin: 0 0 8px;
+        font-size: 20px;
+    }
+
+    p {
+        margin: 0 0 16px;
+        color: #555;
+    }
+}
+
+.friends-dialog-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+}
+
+@media (max-width: 1200px) {
+    body:has(.sb-friends) > .app-header,
+    body:has(.sb-friends) .app-shell > .sidebar {
+        border: none;
+        box-shadow: none;
+    }
+}
+
+/* Telefone e tablet vertical: quatro opções, seguidas dos amigos. */
+
+@media (max-width: 899px), (max-width: 1200px) and (orientation: portrait) {
+    .friends-layout {
+        display: block;
+        overflow-y: auto;
+    }
+
+    .friends-navigation {
+        width: 100%;
+        max-width: none;
+        flex: none;
+        padding: 0;
+        border: none;
+        overflow: visible;
+    }
+
+    .friends-options {
+        padding: 4px 14px 8px;
+        gap: 0;
+
+        a {
+            min-height: 46px;
+            padding: 8px 2px;
+            border-radius: 0;
+
+            &[aria-current="page"] {
+                background-color: transparent;
+            }
+        }
+
+        [data-friends-nav="list"] {
+            display: none;
+        }
+    }
+
+    .friends-arrow {
+        display: block;
+        opacity: 0.6;
+    }
+
+    .friends-content {
+        padding: 12px 16px;
+        overflow: visible;
+    }
+
+    .friends-heading h1 {
+        font-size: 21px;
+    }
+
+    .sb-friends[data-detail="true"] {
+        .friends-navigation {
+            display: none;
+        }
+
+        .friends-heading .friends-back {
+            display: inline-flex;
+        }
+
+        .friends-search {
+            display: flex;
+        }
+    }
+
+    body:has(.sb-friends[data-detail="true"]) > .app-header {
+        display: none;
+    }
+}
+
+@media (max-width: 480px) {
+    .friends-row {
+        gap: 8px;
+        padding: 8px 0;
+
+        .chat-avatar {
+            flex-basis: 42px;
+            width: 42px;
+            height: 42px;
+        }
+    }
+
+    .friends-person {
+        gap: 8px;
+    }
+
+    .friends-actions {
+        gap: 4px;
+    }
+
+    .sb-friends .friends-button {
+        padding: 6px 10px;
+        font-size: 13px;
+    }
+
+    .friends-more summary {
+        width: 32px;
+    }
+
+    .friends-pending {
+        display: none;
+    }
+
+    .friends-group-form > button {
+        align-self: stretch;
+    }
+}
+
+/* Descoberta de jogadores */
+
+.page--chat-friends-add .friends-content {
+    container-type: inline-size;
+}
+
+.friends-discovery-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-shrink: 0;
+    gap: 8px;
+    margin: 4px 0 12px;
+
+    h2 {
+        margin: 0;
+        font-size: 18px;
+        font-weight: 600;
+    }
+}
+
+.friends-discovery-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: stretch;
+    gap: 12px;
+    width: 100%;
+
+    .friends-empty {
+        grid-column: 1 / -1;
+    }
+}
+
+.friends-discovery-card {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    border: 1px solid var(--gap);
+    border-radius: 12px;
+    background-color: var(--content);
+    overflow: hidden;
+}
+
+.friends-discovery-profile {
+    display: block;
+    min-width: 0;
+
+    &:focus-visible {
+        outline-offset: -2px;
+    }
+}
+
+.friends-discovery-render {
+    display: grid;
+    place-items: center;
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    background-color: var(--gray-light);
+
+    img {
+        display: block;
+        width: 100%;
+        height: 100%;
+        padding: 8px;
+        object-fit: contain;
+    }
+}
+
+.friends-discovery-identity {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding: 10px 10px 0;
+
+    strong, small {
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+
+    strong {
+        font-size: 16px;
+        font-weight: 600;
+    }
+
+    small {
+        color: #686b70;
+        font-size: 13px;
+    }
+}
+
+.friends-discovery-details {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 3px;
+    padding: 7px 10px;
+    color: #686b70;
+    font-size: 12px;
+
+    span {
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+}
+
+.friends-discovery-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px;
+    padding: 4px 10px 10px;
+
+    .friends-button {
+        flex: 1;
+        min-width: 0;
+        padding-right: 8px;
+        padding-left: 8px;
+    }
+
+    .friends-discovery-sent {
+        flex: 1;
+        color: #167400;
+        font-size: 13px;
+        font-weight: 600;
+        text-align: center;
+    }
+}
+
+/* A quantidade de colunas acompanha a largura disponível do catálogo,
+   inclusive quando a sidebar de Amizades está aberta. */
+
+@container (min-width: 540px) {
+    .friends-discovery-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+@container (min-width: 760px) {
+    .friends-discovery-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+}
+
+@container (min-width: 980px) {
+    .friends-discovery-grid {
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+    }
+}
+
+@container (min-width: 1200px) {
+    .friends-discovery-grid {
+        grid-template-columns: repeat(6, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 480px) {
+    .friends-discovery-grid {
+        gap: 8px;
+    }
+
+    .friends-discovery-heading h2 {
+        font-size: 16px;
+    }
+
+    .friends-discovery-identity strong {
+        font-size: 15px;
+    }
+
+    .friends-discovery-actions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+}
+
+
+/* Subpáginas de Amizades: mantém a estrutura e usa o cinza padrão. */
+.sb-friends[data-detail="true"] .friends-rows {
+    gap: 10px;
+}
+
+.sb-friends[data-detail="true"] .friends-row {
+    padding: 12px;
+    background-color: var(--gray-light);
+    border-radius: 12px;
+}
+
+.sb-friends[data-detail="true"] .friends-row:hover {
+    background-color: var(--gray-light);
+}
+
+.sb-friends[data-detail="true"] .friends-row .friends-button:not(.primary) {
+    background-color: var(--content);
+}
+
+.sb-friends[data-detail="true"] .friends-discovery-card {
+    background-color: var(--gray-light);
+}
+
+.sb-friends[data-detail="true"] .friends-discovery-render {
+    background-color: #e2e4e9;
+}

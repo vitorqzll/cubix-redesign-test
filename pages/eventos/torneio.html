@@ -1,0 +1,92 @@
+<section class="page page--eventos-torneio navigation-page activity-page" data-page="eventos-torneio">
+  <div class="topbar" data-menu="eventos"></div>
+  <a class="back" href="#eventos/torneios" data-publication-back>Voltar</a>
+  <div class="content" data-publication-detail>
+    <div class="detail-banner" data-banner>
+      <div class="banner-title">
+        <span data-publication-type></span>
+        <h1 data-publication-title>Torneio</h1>
+      </div>
+      <div class="banner-art">Arte do banner</div>
+      <img class="banner-image" data-publication-image alt="" hidden>
+    </div>
+    <div class="detail-info">
+      <span class="status" data-publication-status></span>
+      <span class="date" data-publication-date></span>
+    </div>
+    <p class="description" data-publication-summary></p>
+    <div class="publication-body" data-publication-body></div>
+    <div class="tournament-info">
+      <div><span>Início</span><strong data-tournament-start></strong></div>
+      <div><span>Inscrições até</span><strong data-tournament-deadline></strong></div>
+      <div><span>Formato</span><strong data-tournament-format></strong></div>
+    </div>
+    <div class="tournament-layout">
+      <section class="registration">
+        <h2 data-registration-title>Sua inscrição</h2>
+        <div class="team-slots">
+          <div class="team-slot">
+            <div class="identity">
+              <div class="avatar">A</div>
+              <div class="person"><strong>Arch</strong><span>Você</span></div>
+            </div>
+            <span class="hint" data-team-leader hidden>Líder</span>
+          </div>
+          <div class="team-slot" data-partner-slot hidden>
+            <div class="identity">
+              <div class="avatar" data-partner-avatar>+</div>
+              <div class="person"><strong data-partner-name>Vaga disponível</strong><span data-partner-status>Convide um amigo</span></div>
+            </div>
+          </div>
+        </div>
+        <p class="registration-status" data-registration-status role="status" hidden></p>
+        <div class="invite-form" data-invite-form hidden>
+          <label for="tournament-friend">Escolha um amigo</label>
+          <select id="tournament-friend" data-friend-select>
+            <option value="">Selecione</option>
+          </select>
+          <div class="buttons">
+            <button class="primary" type="button" data-tournament-action="send-invite" disabled>Enviar convite</button>
+            <button class="secondary" type="button" data-tournament-action="close-invite">Cancelar</button>
+          </div>
+        </div>
+        <div class="buttons" data-tournament-buttons>
+          <button class="primary" type="button" data-tournament-action="join-solo" hidden>Participar</button>
+          <button class="primary" type="button" data-tournament-action="open-invite" hidden>Convidar dupla</button>
+          <button class="primary" type="button" data-tournament-action="request-join" hidden>Solicitar inscrição</button>
+          <button class="primary" type="button" data-await-invite hidden disabled>Aguardando resposta</button>
+          <button class="secondary" type="button" data-tournament-action="remove-partner" hidden>Cancelar convite</button>
+          <button class="secondary" type="button" data-tournament-action="cancel-registration" hidden>Cancelar inscrição</button>
+        </div>
+        <p class="hint" data-registration-hint></p>
+        <div class="demo-actions" data-demo-actions hidden>
+          <span>Teste do protótipo</span>
+          <button type="button" data-tournament-action="accept-demo" hidden>Simular aceite do amigo</button>
+          <button type="button" data-tournament-action="approve-demo" hidden>Simular aprovação</button>
+        </div>
+      </section>
+      <section class="participants">
+        <div class="participants-header">
+          <h2>Participantes</h2>
+          <span data-participant-count></span>
+        </div>
+        <div class="participants-list" data-participants></div>
+        <p class="empty" data-participants-empty hidden>Nenhum participante confirmado.</p>
+      </section>
+      <template data-participant-template>
+        <div class="participant">
+          <div class="avatars" data-member-avatars></div>
+          <div class="person">
+            <strong data-participant-name></strong>
+            <span data-participant-members></span>
+          </div>
+        </div>
+      </template>
+    </div>
+    <details class="regulation">
+      <summary>Regulamento</summary>
+      <div data-tournament-rules></div>
+    </details>
+  </div>
+  <p class="empty" data-publication-empty hidden>Publicação não encontrada.</p>
+</section>

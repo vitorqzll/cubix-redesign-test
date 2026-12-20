@@ -1,0 +1,52 @@
+<section class="page sb-standalone sb-recharge" data-page="recharge">
+  <header class="sb-public-header">
+    <a href="#games" class="sb-brand" aria-label="Starblocky — plataforma"><img src="./assets/icons/game-logo.png" alt="Starblocky"></a>
+    <nav class="sb-recharge-nav" aria-label="Links da central"><a href="./privacy.html">Privacidade</a><a href="#games">Plataforma</a></nav>
+    <div class="sb-public-actions">
+      <span class="sb-balance" role="group" aria-label="Saldo de Cubbies"><img src="./assets/recharge/CUBIX_Moeda.png" alt=""><strong data-balance data-wallet-balance>—</strong></span>
+      <details class="sb-popover">
+        <summary aria-label="Notificações"><img src="./assets/icons/notification.svg" alt=""><span class="sb-unread"></span></summary>
+        <div class="sb-popover-body"><h2>Notificações</h2><div data-recharge-notices></div><a href="#profile/inbox">Caixa de entrada</a></div>
+      </details>
+      <details class="sb-popover">
+        <summary aria-label="Minha conta"><span class="sb-account-avatar" aria-hidden="true">A</span><span class="sb-chevron"></span></summary>
+        <div class="sb-popover-body"><strong>Arch</strong><a href="#profile">Perfil</a><a href="#games">Plataforma</a></div>
+      </details>
+    </div>
+  </header>
+  <div class="sb-recharge-content">
+    <div class="sb-recharge-heading">
+      <h1>Recarregar Cubbies</h1>
+      <button type="button" class="sb-secondary sb-recipient-button" data-recipient-open aria-haspopup="dialog">
+        <img src="./assets/icons/user.svg" alt="">
+        <span><small>Destinatário</small><strong data-recipient-label>Minha conta · ID 99</strong></span>
+        <span class="sb-chevron" aria-hidden="true"></span>
+      </button>
+    </div>
+    <div class="sb-recharge-grid" data-recharge-packs aria-label="Pacotes de Cubbies"></div>
+    <form class="sb-custom" data-recharge-custom>
+      <div><h2>Quantidade personalizada</h2></div>
+      <div class="sb-custom-controls"><label class="sb-amount"><img src="./assets/recharge/CUBIX_Moeda.png" alt=""><input name="quantity" type="text" inputmode="numeric" pattern="[1-9][0-9]{0,14}" maxlength="15" autocomplete="off" placeholder="Quantidade" aria-label="Quantidade de Cubbies" required></label><button class="sb-primary" type="submit">Recarregar</button></div>
+      <p class="sb-estimate" hidden data-estimate>Valor estimado <strong></strong></p>
+    </form>
+  </div>
+  <footer class="sb-public-footer"><span>© 2026 Starblocky</span><nav><a href="./privacy.html">Privacidade</a><a href="./data-deletion.html">Exclusão de dados</a><a href="#games">Plataforma</a></nav></footer>
+  <dialog class="sb-dialog sb-recipient-dialog" aria-labelledby="recipient-title">
+    <div class="sb-dialog-body">
+      <div class="sb-recipient-title"><h2 id="recipient-title">Escolher destinatário</h2><button type="button" data-recipient-close class="sb-icon-close" aria-label="Fechar">×</button></div>
+      <label class="sb-field">Pesquisar amigo pelo ID<input type="search" placeholder="ID ou nome do amigo" data-recipient-search autocomplete="off" autofocus></label>
+      <div class="sb-recipient-list" data-recipient-list></div>
+      <p class="sb-muted" data-recipient-empty hidden>Nenhum amigo encontrado.</p>
+    </div>
+  </dialog>
+  <dialog class="sb-dialog sb-recharge-preview" aria-labelledby="recharge-preview-title">
+    <div class="sb-dialog-body">
+      <h2 id="recharge-preview-title">Prévia de recarga</h2>
+      <div class="sb-preview-amount"><img src="./assets/recharge/CUBIX_Moeda.png" alt=""><div><span data-preview-receives>Você receberá</span><strong data-preview-amount></strong><span>Cubbies</span></div></div>
+      <p class="sb-preview-price"><span>Destinatário</span><strong data-preview-recipient></strong></p>
+      <p class="sb-preview-price"><span data-preview-label>Preço do pacote</span><strong data-preview-price></strong></p>
+      <p class="sb-muted">Esta é uma prévia. Nenhum valor será cobrado.</p>
+      <button type="button" class="sb-primary" data-preview-close autofocus>Fechar</button>
+    </div>
+  </dialog>
+</section>

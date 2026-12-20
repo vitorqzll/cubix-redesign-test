@@ -1,0 +1,46 @@
+<section class="page page--profile-edit navigation-page" data-page="profile-edit">
+  <a href="#profile">Voltar</a>
+  <h1>Editar perfil</h1>
+
+  <div class="content">
+    <div class="avatar-card">
+      <div class="avatar">
+        <span>A</span>
+      </div>
+
+      <div class="details">
+        <h2>Avatar</h2>
+
+        <div class="buttons">
+          <label class="upload">
+            Alterar foto
+            <input type="file" name="avatar" accept="image/png,image/jpeg,image/webp">
+          </label>
+
+          <button type="button" data-edit-frame>
+            Alterar moldura
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="inputs">
+      <label class="input">
+        <span>Nome de exibição</span>
+        <input type="text" name="display_name" value="Arch" maxlength="32" required>
+      </label>
+
+      <label class="input">
+        <span>Nome de usuário</span>
+        <input type="text" name="nickname" value="arch_console" minlength="3" maxlength="16" pattern="[A-Za-z0-9_]+" required>
+      </label>
+
+      <label class="input bio">
+        <span>Biografia</span>
+        <textarea name="bio" maxlength="300" placeholder="Conte um pouco sobre você..."></textarea>
+      </label>
+    </div>
+
+    <button class="save" type="button">Salvar alterações</button>
+  </div>
+</section>

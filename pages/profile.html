@@ -1,0 +1,72 @@
+<section class="page page--profile" data-page="profile">
+  <div class="profile-card">
+    <a class="user" href="#player/99" aria-label="Abrir meu perfil público">
+      <div class="avatar"></div>
+      <div class="details">
+        <h1 class="display-name">Arch</h1>
+        <span>
+          <p class="username">@arch_console</p>
+          <p class="userid">ID: 99</p>
+        </span>
+        <div class="sb-profile-balance sb-wallet" role="group" aria-label="Saldo de Cubbies"><img src="./assets/recharge/CUBIX_Moeda.png" alt=""><strong data-wallet-balance>—</strong></div>
+      </div>
+    </a>
+    <div class="buttons">
+      <button type="button" data-go="profile/edit" aria-label="Editar perfil">
+        <img src="./assets/icons/edit.svg" alt="">
+      </button>
+    </div>
+  </div>
+
+  <div class="configuracoes">
+    <div class="tittle">
+      <h1 class="medium-title">Configurações</h1>
+    </div>
+    <div class="settings-list">
+      <button type="button" class="item profile-recharge-button" data-recharge-open aria-haspopup="dialog">
+        <img src="./assets/recharge/CUBIX_Moeda.png" alt="">
+        <span>Recarga</span>
+      </button>
+      <a class="item" href="#profile/account">
+        <img src="./assets/icons/protect.svg" alt="">
+        <h1>Conta e segurança</h1>
+      </a>
+      <a class="item" href="#profile/appearance">
+        <img src="./assets/icons/appearance.svg" alt="">
+        <h1>Aparência</h1>
+      </a>
+      <a class="item" href="#profile/storage">
+        <img src="./assets/icons/storage.svg" alt="">
+        <h1>Armazenamento</h1>
+      </a>
+      <a class="item" href="#profile/help">
+        <img src="./assets/icons/help.svg" alt="">
+        <h1>Ajuda</h1>
+      </a>
+      <a class="item" href="#profile/notifications">
+        <img src="./assets/icons/notification.svg" alt="">
+        <h1>Notificações</h1>
+      </a>
+      <a class="item" href="#profile/language">
+        <img src="./assets/icons/language.svg" alt="">
+        <h1>Idioma</h1>
+      </a>
+      <a class="item" href="#profile/inbox">
+        <img src="./assets/icons/mail.svg" alt="">
+        <h1>Caixa de entrada</h1>
+      </a>
+      <a class="item" href="#profile/logout">
+        <img src="./assets/icons/logout.svg" alt="">
+        <h1>Sair</h1>
+      </a>
+    </div>
+  </div>
+  <dialog class="sb-dialog profile-recharge-dialog" aria-labelledby="profile-recharge-title">
+    <div class="sb-dialog-body sb-redirect-body">
+      <img class="sb-redirect-coin" src="./assets/recharge/CUBIX_Moeda.png" alt="">
+      <h2 id="profile-recharge-title">Central de Recargas</h2>
+      <p>Você será redirecionado para a Central de Recargas do Starblocky.</p>
+      <div class="sb-dialog-actions"><button type="button" class="sb-secondary" data-recharge-cancel autofocus>Cancelar</button><button type="button" class="sb-primary" data-recharge-confirm>Continuar</button></div>
+    </div>
+  </dialog>
+</section>

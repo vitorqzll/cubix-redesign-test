@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Starblocky</title>
+  <link rel="stylesheet" href="./css/global.css">
+  <link rel="stylesheet" href="./css/navigation.css">
+  <link rel="stylesheet" href="./css/pages/games.css">
+  <link rel="stylesheet" href="./css/pages/eventos.css">
+  <link rel="stylesheet" href="./css/pages/skins.css">
+  <link rel="stylesheet" href="./css/pages/chat.css">
+  <link rel="stylesheet" href="./css/pages/friends.css">
+  <link rel="stylesheet" href="./css/pages/clans.css">
+  <link rel="stylesheet" href="./css/pages/profile.css">
+  <link rel="stylesheet" href="./css/navigation-structure.css">
+  <link rel="stylesheet" href="./css/responsive.css">
+  <link rel="stylesheet" href="./css/pages/final-pages.css">
+  <script type="module" src="./js/navigation.js"></script>
+</head>
+<body>
+  <div id="sb-loader" class="sb-loader" role="status" aria-live="polite">
+    <div class="sb-loader-global">
+      <img class="sb-loading-logo" src="./assets/icons/game-logo.png" alt="Starblocky">
+      <div class="sb-loading-progress" role="progressbar" aria-label="Carregando plataforma" aria-valuemin="0" aria-valuemax="100" aria-valuenow="12"><span></span></div>
+    </div>
+    <picture class="sb-loader-recharge" hidden>
+      <source media="(prefers-reduced-motion: reduce)" data-srcset="./assets/recharge/loader-v2-static.png">
+      <img data-src="./assets/recharge/loader-v2.gif" alt="">
+    </picture>
+    <span class="sr-only" data-loading-message>Carregando Starblocky</span>
+  </div>
+  <header class="app-header" data-section="games" data-header-visibility="normal">
+    <div class="logo">
+      <img src="./assets/icons/game-logo.png" alt="Starblocky">
+      <h1 class="header-title" data-header-title></h1>
+      <div class="header-skin-tabs" data-skin-tabs-slot></div>
+      <div class="search" id="header-search">
+        <img src="./assets/icons/search.svg" alt="">
+        <input type="search" data-header-search placeholder="Pesquisar no Starblocky" aria-label="Pesquisar no Starblocky">
+      </div>
+    </div>
+    <div class="buttons">
+      <a class="sb-header-balance sb-wallet" href="#recharge" aria-label="Saldo de Cubbies — recarregar"><img src="./assets/recharge/CUBIX_Moeda.png" alt=""><strong data-wallet-balance>—</strong></a>
+      <button class="search-toggle" type="button" data-search-toggle aria-label="Abrir pesquisa" aria-controls="header-search" aria-expanded="false">
+        <img src="./assets/icons/search.svg" alt="">
+        <span aria-hidden="true">×</span>
+      </button>
+      <button class="notif" type="button" data-go="profile/inbox" aria-label="Caixa de entrada">
+        <img src="./assets/icons/notification.svg" alt="">
+      </button>
+      <button class="settings" type="button" data-go="profile" aria-label="Configurações">
+        <img src="./assets/icons/settings.svg" alt="">
+      </button>
+    </div>
+  </header>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <nav class="navigation" aria-label="Navegação principal">
+        <a href="#games" data-nav="games" aria-label="Jogos">
+          <img class="inactive" src="./assets/icons/game-monocolor.png" alt="">
+          <img class="active" src="./assets/icons/game-color.png" alt="">
+        </a>
+        <a href="#eventos" data-nav="eventos" aria-label="Eventos">
+          <img class="inactive" src="./assets/icons/fogo-monocolor.png" alt="">
+          <img class="active" src="./assets/icons/fogo-color.png" alt="">
+        </a>
+        <a href="#skins" data-nav="skins" aria-label="Skins">
+          <img class="inactive" src="./assets/icons/skin-monocolor.png" alt="">
+          <img class="active" src="./assets/icons/skin-color.png" alt="">
+        </a>
+        <a href="#chat" data-nav="chat" aria-label="Chat">
+          <img class="inactive" src="./assets/icons/chat-monocolor.png" alt="">
+          <img class="active" src="./assets/icons/chat-color.png" alt="">
+        </a>
+        <a href="#profile" data-nav="profile" aria-label="Perfil">
+          <img class="inactive" src="./assets/icons/perfil-monocolor.png" alt="">
+          <img class="active" src="./assets/icons/perfil-color.png" alt="">
+        </a>
+      </nav>
+    </aside>
+
+    <!-- A sidebar não é recriada. Somente o conteúdo deste main muda. -->
+    <main id="app-content" class="app-content" tabindex="-1" aria-busy="true">
+    </main>
+    <p id="navigation-status" class="sr-only" role="status" aria-live="polite"></p>
+  </div>
+  <!-- Os menus compartilhados aparecem no lugar de data-menu nas páginas. -->
+  <template id="menu-chat">
+    <nav class="page-links chat-menu" aria-label="Chat">
+      <a href="#chat" data-tab="conversations">Conversas</a>
+      <a href="#chat/friends" data-tab="friends">Amizades</a>
+      <a href="#chat/clans" data-tab="clans">Clãs</a>
+    </nav>
+  </template>
+
+  <template id="menu-eventos">
+    <nav class="page-links eventos-menu" aria-label="Eventos">
+      <a href="#eventos" data-tab="eventos">Eventos</a>
+      <a href="#eventos/novidades" data-tab="novidades">Novidades</a>
+      <a href="#eventos/torneios" data-tab="torneios">Torneios</a>
+    </nav>
+  </template>
+
+  <noscript>Ative o JavaScript para navegar neste protótipo.</noscript>
+</body>
+</html>

@@ -1,0 +1,96 @@
+<section class="page page--player navigation-page" data-page="player">
+  <a href="#profile" data-player-back>Voltar</a>
+
+  <div class="content">
+    <div class="player-header">
+      <div class="viewer">
+        <div id="player-model"></div>
+      </div>
+
+      <div class="player-card">
+        <div class="user">
+          <div class="avatar">
+            <span>A</span>
+          </div>
+
+          <div class="details">
+            <h1>Arch</h1>
+
+            <div class="identity">
+              <span>@arch_console</span>
+
+              <button type="button" data-player-id data-player-action="copy">
+                ID: 99
+              </button>
+
+              <div class="badges"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="bio">
+          <p>Desenvolvedor e jogador do Starblocky.</p>
+        </div>
+
+        <div class="buttons">
+          <a class="primary" href="#profile/edit" data-player-self hidden>
+            Editar perfil
+          </a>
+
+          <button class="primary" type="button" data-player-other data-player-action="add">
+            Adicionar amigo
+          </button>
+
+          <details class="options">
+            <summary aria-label="Mais opções">
+              <span aria-hidden="true">⋯</span>
+            </summary>
+
+            <div class="options-list">
+              <button type="button" data-player-action="copy-link">
+                Copiar link do perfil
+              </button>
+
+              <button class="report" type="button" data-player-other data-player-action="report">
+                Denunciar jogador
+              </button>
+            </div>
+          </details>
+        </div>
+      </div>
+    </div>
+
+    <input type="radio" name="player-tab" id="player-overview" checked>
+    <input type="radio" name="player-tab" id="player-games">
+
+    <div class="topbar">
+      <label for="player-overview">Visão geral</label>
+      <label for="player-games">Jogos</label>
+    </div>
+
+    <div class="panels">
+      <div class="overview">
+        <div class="information">
+          <h2>Informações</h2>
+
+          <div class="information-list">
+            <div class="item">
+              <span>Ingressou no Starblocky</span>
+              <p>15 de dezembro de 2026</p>
+            </div>
+
+            <div class="item">
+              <span>Clã</span>
+              <p>DuoSpark Official</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="games">
+        <h2>Jogos</h2>
+        <p>Nenhuma atividade de jogo disponível.</p>
+      </div>
+    </div>
+  </div>
+</section>

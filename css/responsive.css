@@ -1,0 +1,1195 @@
+/* A header e a navegação continuam fixas; só o main ocupa o espaço restante. */
+body {
+    display: flex;
+    flex-direction: column;
+    height: 100dvh;
+}
+
+.app-shell {
+    flex: 1;
+    height: auto;
+    min-height: 0;
+}
+
+.app-header {
+    flex-shrink: 0;
+
+    .header-title, .header-skin-tabs, .search-toggle {
+        display: none;
+    }
+
+    .logo .search input {
+        min-width: 0;
+        font-family: inherit;
+    }
+}
+
+/* Celular e tablet: header compacta e navegação inferior. */
+@media (max-width: 1200px) {
+    .app-header {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        grid-template-rows: 44px;
+        align-items: center;
+        height: auto;
+        min-height: 60px;
+        padding: 8px 12px;
+        gap: 6px 10px;
+
+        .logo {
+            display: contents;
+
+            > img {
+                grid-column: 1;
+                grid-row: 1;
+                justify-self: start;
+                width: auto;
+                height: 28px;
+                max-width: 100%;
+                object-fit: contain;
+            }
+
+            .search {
+                display: none;
+                grid-column: 1 / -1;
+                grid-row: 2;
+                width: 100%;
+                height: 40px;
+                min-width: 0;
+
+                input {
+                    font-size: 16px;
+                }
+            }
+        }
+
+        .header-title {
+            display: none;
+            grid-column: 1;
+            grid-row: 1;
+            min-width: 0;
+            margin: 0;
+            font-size: 28px;
+            font-weight: 600;
+            text-align: left;
+            line-height: 1.15;
+        }
+
+        .buttons {
+            grid-column: -2 / -1;
+            grid-row: 1;
+            align-items: center;
+            justify-content: flex-end;
+            gap: 4px;
+
+            button {
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                width: 40px;
+                height: 40px;
+                padding: 8px;
+                border-radius: 10px;
+
+                img {
+                    width: 24px;
+                    height: 24px;
+                }
+            }
+        }
+
+        .search-toggle {
+            span {
+                display: none;
+                font-size: 30px;
+                line-height: 1;
+                color: #171717;
+            }
+        }
+
+        &[data-section="eventos"],
+        &[data-section="chat"],
+        &[data-section="profile"],
+        &[data-section="skins"] {
+            .logo > img, .notif, .settings {
+                display: none;
+            }
+
+            .header-title {
+                display: block;
+            }
+        }
+
+        &[data-section="skins"] {
+            grid-template-columns: minmax(40px, 1fr) minmax(0, 460px) minmax(40px, 1fr);
+
+            .header-title {
+                display: none;
+            }
+
+            .header-skin-tabs {
+                display: flex;
+                grid-column: 2;
+                grid-row: 1;
+                align-items: center;
+                justify-content: center;
+                min-width: 0;
+
+                .skin-tabs {
+                    display: flex;
+                    justify-content: center;
+                    width: 100%;
+                    gap: 6px;
+
+                    .skin-choice {
+                        position: relative;
+                        display: flex;
+                        flex: 1;
+                        align-items: center;
+                        justify-content: center;
+                        min-width: 0;
+                        min-height: 40px;
+                        padding: 6px 10px;
+                        border: 2px solid transparent;
+                        border-radius: 12px;
+                        background-color: var(--gray-light);
+                        font-size: 16px;
+                        font-weight: 600;
+                        white-space: nowrap;
+                        cursor: pointer;
+
+                        .desktop-label {
+                            display: none;
+                        }
+
+                        &:has(input:checked) {
+                            background-color: var(--green-main);
+                            color: white;
+                        }
+
+                        &:has(input:focus-visible) {
+                            outline: 2px solid var(--green-main);
+                            outline-offset: 2px;
+                        }
+                    }
+                }
+            }
+        }
+
+        &[data-search-mode="collapsed"].search-open {
+            grid-template-rows: 44px 40px;
+
+            .logo .search {
+                display: flex;
+            }
+
+            .search-toggle {
+                img {
+                    display: none;
+                }
+
+                span {
+                    display: block;
+                }
+            }
+        }
+
+        &[data-header-visibility="detail"] {
+            display: none;
+        }
+    }
+
+    .app-shell {
+        flex-direction: column;
+        min-height: 0;
+
+        .sidebar {
+            order: 2;
+            width: 100%;
+            height: auto;
+            flex: 0 0 auto;
+            padding: 4px 8px;
+            padding-bottom: calc(4px + env(safe-area-inset-bottom));
+            border-right: none;
+            border-top: 1px solid var(--gap);
+            overflow: hidden;
+
+            .navigation {
+                flex-direction: row;
+                align-items: center;
+                justify-content: space-evenly;
+                height: 55px;
+                gap: 0;
+
+                a {
+                    flex: 1;
+                    width: auto;
+                    min-width: 0;
+                    height: 55px;
+
+                    img {
+                        width: 40px;
+                        height: 40px;
+                    }
+                }
+            }
+        }
+
+        .app-content {
+            order: 1;
+            flex: 1;
+            width: 100%;
+            min-height: 0;
+            padding: 16px;
+        }
+    }
+
+    /* O nome da seção já está na header. */
+    .page--eventos > h1 {
+        display: none;
+    }
+
+    /* Catálogo: o funil não acompanha a rolagem das subcategorias. */
+    .page--skins .skin-catalog {
+        .skin-subcategory-list {
+            overflow-x: auto;
+            scrollbar-width: none;
+
+            &::-webkit-scrollbar {
+                display: none;
+            }
+
+            .skin-subcategories {
+                width: max-content;
+                flex-wrap: nowrap;
+
+                .skin-choice {
+                    flex-shrink: 0;
+                    white-space: nowrap;
+                }
+            }
+        }
+
+        .skin-categories {
+            display: flex;
+            overflow-x: auto;
+            scrollbar-width: none;
+            gap: 6px;
+
+            &::-webkit-scrollbar {
+                display: none;
+            }
+
+            .skin-choice {
+                flex: 1 0 auto;
+                min-height: 36px;
+                padding: 5px 12px;
+                font-size: 14px;
+                white-space: nowrap;
+            }
+        }
+
+        .skin-items {
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
+    }
+
+    /* Ajuste apenas de medidas para os grids existentes. */
+    .page--games {
+        .amigos .friends-list {
+            gap: 24px;
+
+            .friend, .add-friend {
+                flex-shrink: 0;
+            }
+        }
+
+        .games {
+            .filters {
+                overflow-x: auto;
+                gap: 8px;
+
+                .filter {
+                    flex-shrink: 0;
+                }
+            }
+
+            .games-list {
+                grid-template-columns: repeat(3, minmax(0, 1fr));
+                gap: 12px;
+
+                .game-card {
+                    width: 100%;
+                    min-width: 0;
+                }
+            }
+        }
+    }
+
+    .page--profile .configuracoes .settings-list,
+    .page--profile-account .page-links {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* Tablets maiores comportam o campo de pesquisa sem abrir uma segunda linha.
+   Em Skins a busca continua recolhida, para preservar os seletores centrais. */
+@media (min-width: 1025px) and (max-width: 1200px) {
+    .app-header:not([data-section="skins"]) {
+        grid-template-columns: auto minmax(0, 1fr) auto;
+
+        .logo .search {
+            display: flex;
+            grid-column: 2;
+            grid-row: 1;
+            width: 100%;
+            max-width: 400px;
+            justify-self: end;
+
+            > img {
+                display: none;
+            }
+        }
+    }
+}
+
+/* Skins no tablet: visualizador e catálogo dividem a área disponível. */
+@media (min-width: 769px) and (max-width: 1200px) {
+    .app-content:has(> .page--skins) {
+        overflow: hidden;
+    }
+
+    .page.page--skins {
+        height: 100%;
+        min-height: 0;
+        overflow: hidden;
+
+        .skins-layout {
+            height: 100%;
+            min-height: 0;
+            grid-template-columns: minmax(320px, 1fr) minmax(0, 1.65fr);
+            grid-template-rows: minmax(0, 1fr);
+            gap: 0;
+        }
+
+        .skin-viewer {
+            min-height: 0;
+
+            .viewer {
+                min-height: 0;
+                padding: 10px;
+
+                .avatar-viewer {
+                    min-height: 0;
+                }
+
+                .viewer-buttons {
+                    flex-shrink: 0;
+                    gap: 6px;
+
+                    button {
+                        width: 34px;
+                        height: 34px;
+                        padding: 5px;
+                        font-size: 20px;
+                    }
+                }
+            }
+
+            .viewer-actions {
+                flex-shrink: 0;
+                padding: 10px;
+
+                .equip {
+                    font-size: 16px;
+                    min-height: 40px;
+                }
+
+                .favorite {
+                    width: 40px;
+                    height: 40px;
+                    flex-shrink: 0;
+                }
+            }
+        }
+
+        .skin-catalog {
+            min-height: 0;
+            overflow: hidden;
+            padding: 10px;
+            gap: 10px;
+
+            .skin-categories, .skin-subcategory-row {
+                flex-shrink: 0;
+            }
+
+            .skin-items {
+                flex: 1;
+                min-height: 0;
+                overflow-y: auto;
+                overflow-x: hidden;
+                align-content: start;
+
+                .skin-item {
+                    min-height: 145px;
+                    padding: 8px 5px;
+
+                    .item-art {
+                        height: 96px;
+                    }
+                }
+            }
+        }
+    }
+}
+
+/* Celular: medidas menores para textos e componentes. */
+@media (max-width: 768px) {
+    .app-header {
+        gap: 6px 5px;
+
+        .logo > img {
+            height: 24px;
+        }
+
+        .header-title {
+            font-size: 26px;
+        }
+
+        &[data-header-visibility="mobile-detail"] {
+            display: none;
+        }
+
+        &[data-section="skins"] {
+            grid-template-columns: 40px minmax(0, 1fr) 40px;
+
+            .header-skin-tabs .skin-tabs {
+                width: auto;
+                max-width: 100%;
+                gap: 4px;
+
+                .skin-choice {
+                    flex: 0 1 auto;
+                    padding: 6px 9px;
+                    font-size: 14px;
+                }
+            }
+        }
+    }
+
+    .app-shell .app-content {
+        padding: 12px;
+    }
+
+    .page--games {
+        .tittle h1 {
+            font-size: 24px;
+        }
+
+        .destaque .main {
+            height: 230px;
+
+            button {
+                bottom: 12px;
+                left: 12px;
+                width: auto;
+                height: 48px;
+                padding: 8px 16px;
+                gap: 8px;
+
+                img {
+                    height: 25px;
+                }
+
+                span {
+                    font-size: 24px;
+                }
+            }
+        }
+
+        .games .games-list {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+
+            .game-card {
+                height: 155px;
+                border-radius: 12px;
+                grid-template-rows: minmax(0, 1fr) 24px 24px;
+
+                > img {
+                    min-width: 0;
+                }
+
+                h1 {
+                    margin: 0;
+                    font-size: 17px;
+                    padding: 0 5px;
+                }
+
+                .details {
+                    padding: 0 5px;
+                    gap: 12px;
+                    font-size: 13px;
+                }
+            }
+        }
+    }
+
+    .page--profile {
+        gap: 1rem;
+
+        .profile-card {
+            height: auto;
+            min-height: 112px;
+            padding: 12px;
+
+            .user {
+                gap: 12px;
+                padding-right: 30px;
+                min-width: 0;
+                align-items: center;
+
+                .avatar {
+                    width: 72px;
+                    height: 72px;
+                    flex-shrink: 0;
+                }
+
+                .details {
+                    min-width: 0;
+
+                    h1 {
+                        font-size: 26px;
+                        overflow-wrap: anywhere;
+                    }
+
+                    span {
+                        flex-wrap: wrap;
+                        gap: 2px 8px;
+                        font-size: 13px;
+                        overflow-wrap: anywhere;
+                    }
+                }
+            }
+
+            .buttons {
+                top: 8px;
+                right: 8px;
+
+                button {
+                    padding: 5px;
+
+                    img {
+                        width: 24px;
+                        height: 24px;
+                    }
+                }
+            }
+        }
+
+        .configuracoes .settings-list {
+            gap: 8px;
+
+            .item {
+                padding: 10px;
+                min-height: 48px;
+                height: auto;
+
+                h1 {
+                    font-size: 16px;
+                }
+            }
+        }
+    }
+
+    .page--profile-account .page-links {
+        gap: 8px;
+
+        a {
+            padding: 10px;
+            font-size: 16px;
+        }
+    }
+
+    .page--skins {
+        .skins-layout {
+            grid-template-columns: 1fr;
+            gap: 0;
+        }
+
+        .skin-viewer {
+            .viewer {
+                flex: 0 0 350px;
+                height: 350px;
+                min-height: 350px;
+                padding: 8px;
+                gap: 6px;
+
+                .avatar-viewer {
+                    min-height: 0;
+                }
+
+                .viewer-buttons {
+                    flex-shrink: 0;
+                    gap: 6px;
+
+                    button {
+                        width: 32px;
+                        height: 32px;
+                        padding: 4px;
+                        font-size: 20px;
+
+                        img {
+                            width: 20px;
+                            height: 20px;
+                        }
+                    }
+                }
+            }
+
+            .viewer-actions {
+                flex-shrink: 0;
+                padding: 8px;
+                gap: 8px;
+
+                .equip {
+                    min-height: 36px;
+                    padding: 6px 10px;
+                    font-size: 16px;
+                }
+
+                .favorite {
+                    width: 36px;
+                    height: 36px;
+
+                    img {
+                        width: 20px;
+                        height: 20px;
+                    }
+                }
+            }
+        }
+
+        .skin-catalog {
+            padding: 8px;
+            gap: 8px;
+
+            .skin-items {
+                grid-template-columns: repeat(3, minmax(0, 1fr));
+                gap: 6px;
+
+                .skin-item {
+                    min-height: 120px;
+                    padding: 6px 4px;
+                    gap: 4px;
+                    border-radius: 12px;
+
+                    .item-art {
+                        height: 82px;
+                    }
+
+                    strong {
+                        font-size: 13px;
+                    }
+                }
+            }
+        }
+    }
+}
+
+/* Celular com altura suficiente: viewer fixo, somente os itens rolam. */
+@media (max-width: 768px) and (min-height: 740px) {
+    .app-content:has(> .page--skins) {
+        overflow: hidden;
+    }
+
+    .page.page--skins {
+        height: 100%;
+        min-height: 0;
+        overflow: hidden;
+
+        .skins-layout {
+            height: 100%;
+            min-height: 0;
+            grid-template-rows: 402px minmax(0, 1fr);
+        }
+
+        .skin-viewer {
+            min-height: 0;
+
+            .viewer .avatar-viewer {
+                min-height: 0;
+            }
+        }
+
+        .skin-catalog {
+            min-height: 0;
+            overflow: hidden;
+
+            .skin-categories, .skin-subcategory-row {
+                flex-shrink: 0;
+            }
+
+            .skin-items {
+                flex: 1;
+                min-height: 0;
+                overflow-y: auto;
+                overflow-x: hidden;
+                align-content: start;
+            }
+        }
+    }
+}
+
+/* Telas muito estreitas: conserva o espaço de toque da lupa. */
+@media (max-width: 360px) {
+    .app-header[data-section="games"] .logo > img {
+        height: 20px;
+    }
+
+    .app-header[data-section="skins"] .header-skin-tabs .skin-tabs .skin-choice {
+        padding: 6px;
+        font-size: 13px;
+    }
+
+    .page--skins .skin-catalog .skin-items {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* No celular e no tablet, as áreas principais pertencem à própria tela.
+   As margens ficam nos conteúdos, não em grandes cards externos. */
+@media (max-width: 1200px) {
+    .app-shell .app-content:has(> .page--skins),
+    .app-shell .app-content:has(> .page--player),
+    .app-shell .app-content:has(> .page--eventos-evento) {
+        padding: 0;
+    }
+
+    .page--skins {
+        .skin-viewer {
+            border: none;
+            border-radius: 0;
+            background-color: var(--gray-medium);
+
+            .viewer-actions {
+                border: none;
+
+                .favorite {
+                    border: none;
+                }
+            }
+
+            .viewer .viewer-buttons button {
+                border: none;
+            }
+        }
+
+        .skin-catalog {
+            background-color: transparent;
+            border: none;
+            border-radius: 0;
+            padding: 12px;
+            gap: 8px;
+
+            .skin-categories {
+                gap: 4px;
+
+                .skin-choice {
+                    background-color: transparent;
+                    border: none;
+                    border-bottom: 2px solid transparent;
+                    border-radius: 0;
+                    font-size: 15px;
+
+                    &:has(input:checked) {
+                        color: #171717;
+                        background-color: transparent;
+                        border-bottom-color: #555555;
+                    }
+                }
+            }
+
+            .skin-subcategories .skin-choice {
+                border-color: transparent;
+
+                &:has(input:checked) {
+                    border-color: var(--green-main);
+                }
+            }
+
+            .skin-subcategory-row .skin-filter-menu .skin-filters {
+                border: none;
+            }
+
+            .skin-items {
+                gap: 8px;
+
+                .skin-item {
+                    border-color: transparent;
+                    border-radius: 10px;
+
+                    &:has(input:checked) {
+                        border-color: var(--green-main);
+                    }
+                }
+            }
+        }
+    }
+
+    .page--games {
+        .destaque .main {
+            border: none;
+            border-radius: 12px;
+        }
+
+        .games .games-list .game-card > img {
+            border: none;
+        }
+    }
+
+    .activity-page {
+        .topbar .eventos-menu {
+            a {
+                flex: 1;
+                background-color: transparent;
+                border: none;
+                border-bottom: 2px solid transparent;
+                border-radius: 0;
+                padding: 8px 12px;
+
+                &.active, &[aria-current="page"] {
+                    border-color: #555555;
+                }
+            }
+        }
+
+        .content {
+            .banner-list .event-banner {
+                border: none;
+                background-color: var(--gray-light);
+                border-radius: 12px;
+            }
+
+            .banner-footer {
+                border: none;
+                background-color: var(--gray-light);
+            }
+
+            .detail-banner, .tournament-info, .regulation {
+                border: none;
+                border-radius: 10px;
+            }
+
+            .tournament-layout {
+                .registration, .participants {
+                    border: none;
+                    border-radius: 0;
+                    background-color: transparent;
+                    padding: 0;
+                }
+
+                .participants-list .participant {
+                    border: none;
+                }
+            }
+        }
+    }
+
+    .page--eventos-evento {
+        > .topbar {
+            padding: 6px 12px 0;
+        }
+
+        > .back {
+            margin-left: 12px;
+        }
+
+        .content.event-scene {
+            border: none;
+            border-radius: 0;
+        }
+    }
+
+    /* Perfil e configurações: listas simples, sem bordas repetidas. */
+    .page--profile {
+        .profile-card {
+            background-color: transparent;
+            border: none;
+            border-radius: 0;
+        }
+
+        .configuracoes .settings-list {
+            gap: 6px;
+
+            .item {
+                border: none;
+                border-radius: 8px;
+                min-height: 48px;
+            }
+        }
+    }
+
+    .page--profile-account .page-links,
+    .page--profile-account-connections .page-links {
+        gap: 6px;
+
+        a, .connection {
+            display: flex;
+            align-items: center;
+            min-height: 48px;
+            border: none;
+            border-radius: 8px;
+        }
+
+        .connection {
+            justify-content: space-between;
+        }
+    }
+
+    .page--profile-account-password .content .change .inputs,
+    .page--profile-account-recovery .content .change .inputs,
+    .page--profile-account-totp .content .inputs,
+    .page--profile-account-questions .content,
+    .page--profile-storage .content,
+    .page--profile-help .content,
+    .page--profile-help .content .new-ticket {
+        width: 100%;
+        max-width: none;
+    }
+
+    .page--profile-appearance .content .themes {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+
+        .theme {
+            border-color: transparent;
+            border-radius: 10px;
+
+            &:has(input:checked) {
+                border-color: var(--green-main);
+            }
+        }
+    }
+
+    .page--profile-storage .content .storage,
+    .page--profile-help .content .tickets,
+    .page--profile-edit .content .avatar-card {
+        background-color: transparent;
+        border: none;
+        border-radius: 0;
+        padding: 0;
+    }
+
+    .page--profile-help .content {
+        .topbar {
+            gap: 6px;
+
+            label {
+                border: none;
+                border-bottom: 2px solid transparent;
+                background-color: transparent;
+                border-radius: 0;
+                padding: 8px 4px;
+            }
+        }
+
+        .faq details {
+            border: none;
+            border-radius: 8px;
+        }
+    }
+
+    .page--profile-notifications .content .notifications-list .notification {
+        border: none;
+        border-radius: 0;
+        padding: 12px 0;
+        gap: 10px;
+
+        .toggle {
+            flex-shrink: 0;
+        }
+    }
+
+    .page--profile-language .content .languages,
+    .page--profile-inbox .content .inbox-list {
+        gap: 6px;
+    }
+
+    .page--profile-language .content .languages .language,
+    .page--profile-inbox .content .inbox-list .message {
+        border: none;
+        border-radius: 8px;
+        padding: 12px 16px;
+    }
+
+    /* Perfil público: visualizador sem moldura, seguido dos dados do jogador. */
+    .page--player {
+        > a {
+            display: inline-block;
+            margin: 12px 16px;
+        }
+
+        .content {
+            gap: 12px;
+
+            .player-header {
+                gap: 0;
+
+                .viewer {
+                    border: none;
+                    border-radius: 0;
+                }
+
+                .player-card {
+                    border: none;
+                    border-radius: 0;
+                    background-color: transparent;
+                    padding: 16px;
+                    gap: 16px;
+                }
+            }
+
+            .topbar {
+                gap: 12px;
+                padding: 0 16px;
+
+                label {
+                    border: none;
+                    border-bottom: 2px solid transparent;
+                    border-radius: 0;
+                    background-color: transparent;
+                    padding: 10px 8px;
+                }
+            }
+
+            .panels {
+                padding: 0 16px 16px;
+
+                .overview, .games {
+                    border: none;
+                    border-radius: 10px;
+                    padding: 16px;
+                }
+            }
+        }
+    }
+}
+
+/* No tablet, o editor jamais reduz o viewer para menos de 320px.
+   Os dois painéis continuam aproveitando a largura inteira da tela. */
+@media (min-width: 769px) and (max-width: 1200px) {
+    .page--skins .skin-viewer {
+        min-width: 320px;
+    }
+
+    .page--player .content .player-header {
+        grid-template-columns: minmax(320px, 1fr) minmax(0, 1.65fr);
+    }
+}
+
+/* As opções e formulários de Perfil ficam em coluna única no celular. */
+@media (max-width: 768px) {
+    .page--profile .configuracoes .settings-list,
+    .page--profile-account .page-links,
+    .page--profile-account-connections .page-links,
+    .page--profile-account-questions .content,
+    .page--profile-appearance .content .themes,
+    .page--profile-language .content .languages,
+    .page--profile-edit .content .inputs {
+        grid-template-columns: 1fr;
+        gap: 8px;
+    }
+
+    .page--profile-appearance .content .themes .theme {
+        gap: 6px;
+
+        img {
+            height: 140px;
+            object-fit: contain;
+        }
+    }
+
+    .page--profile-help .content .topbar label {
+        font-size: 14px;
+    }
+
+    .page--profile-edit .content .avatar-card {
+        gap: 12px;
+
+        .avatar {
+            width: 80px;
+            height: 80px;
+        }
+
+        .details {
+            min-width: 0;
+
+            .buttons button, .buttons .upload {
+                padding: 8px 10px;
+            }
+        }
+    }
+
+    .page--player .content .player-header {
+        grid-template-columns: 1fr;
+
+        .viewer, .viewer #player-model {
+            height: 350px;
+            min-height: 350px;
+        }
+    }
+}
+
+/* Alturas reduzidas: permite rolar o editor inteiro em vez de esmagar o avatar.
+   A altura do viewer permanece a mesma. */
+@media (max-width: 768px) and (max-height: 739px) {
+    .app-shell .app-content:has(> .page--skins) {
+        overflow-y: auto;
+    }
+
+    .page.page--skins {
+        height: auto;
+        overflow: visible;
+
+        .skins-layout {
+            height: auto;
+        }
+
+        .skin-catalog {
+            overflow: visible;
+
+            .skin-items {
+                overflow: visible;
+            }
+        }
+    }
+}
+
+@media (max-width: 1200px) {
+    .app-header {
+        border-bottom: none;
+    }
+
+    .app-shell {
+        .sidebar {
+            border-top: none;
+        }
+
+        .app-content:has(> .page--profile) {
+            padding: 0;
+        }
+    }
+
+    .page--profile {
+        .profile-card {
+            width: 100%;
+            background-color: var(--gray-light);
+            border: none;
+            border-radius: 0;
+            padding: 16px;
+        }
+
+        .configuracoes {
+            padding: 0 16px 16px;
+        }
+    }
+}

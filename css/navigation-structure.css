@@ -1,0 +1,172 @@
+@import url("./pages/game-detail.css");
+
+/* Só comportamento básico dos links. Estilize cada página como quiser. */
+.profile-card .user,
+.configuracoes .settings-list .item,
+.page--games .friends-list .friend,
+.page--games .friends-list .add-friend {
+  color: inherit;
+  text-decoration: none;
+}
+
+[data-go] {
+  cursor: pointer;
+}
+
+.navigation-page {
+  width: 100%;
+  max-width: none;
+  min-height: 100%;
+}
+
+.app-content:focus {
+  outline: none;
+}
+
+
+/* Ícone de retorno compartilhado. O nome acessível continua sendo "Voltar". */
+.page .back-icon {
+    display: inline-flex;
+    width: 40px;
+    height: 36px;
+    min-width: 40px;
+    padding: 0;
+    align-self: flex-start;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    border: none;
+    background: transparent;
+    border-radius: 8px;
+    text-decoration: none;
+
+    img {
+        width: 30px;
+        height: 30px;
+        object-fit: contain;
+        transform: translateX(7px);
+        pointer-events: none;
+    }
+
+    &:hover {
+        background-color: var(--gray-light);
+    }
+
+    &:focus-visible {
+        outline: 2px solid #555;
+        outline-offset: 2px;
+    }
+}
+
+
+/* Seletor de seção */
+
+.section-switcher {
+    flex: 0 0 auto;
+    min-width: 0;
+    text-align: left;
+}
+
+.section-trigger {
+    display: inline-flex;
+    align-items: center;
+    max-width: 100%;
+    min-height: 42px;
+    gap: 9px;
+    padding: 5px 8px;
+    background-color: transparent;
+    border: 0;
+    border-radius: 9px;
+    color: #141414;
+    font: inherit;
+    font-size: 21px;
+    font-weight: 600;
+    line-height: 1.2;
+    cursor: pointer;
+
+    > span:first-child {
+        white-space: nowrap;
+        text-overflow: ellipsis;
+        overflow: hidden;
+    }
+}
+
+.section-trigger:hover,
+.section-trigger[aria-expanded="true"] {
+    background-color: var(--gray-light);
+}
+
+.section-chevron {
+    flex: 0 0 auto;
+    width: 8px;
+    height: 8px;
+    border: solid #686b70;
+    border-width: 0 1.6px 1.6px 0;
+    transform: rotate(45deg) translateY(-2px);
+}
+
+.section-trigger[aria-expanded="true"] .section-chevron {
+    transform: rotate(225deg) translateY(-2px);
+}
+
+.section-options {
+    position: fixed;
+    z-index: 180;
+    display: grid;
+    align-content: start;
+    gap: 2px;
+    padding: 5px;
+    background-color: var(--content);
+    border: 1px solid var(--gap);
+    border-radius: 12px;
+    box-shadow: 0 6px 24px #0002;
+    overflow: auto;
+
+    &[hidden] {
+        display: none !important;
+    }
+
+    a {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        min-height: 43px;
+        padding: 8px 12px;
+        border-radius: 8px;
+        color: #141414;
+        font-size: 16px;
+        text-decoration: none;
+    }
+}
+
+.section-options a:hover,
+.section-options a[aria-current="page"] {
+    background-color: var(--gray-light);
+}
+
+.section-check {
+    flex: 0 0 auto;
+    width: 11px;
+    height: 6px;
+    border: solid #45484d;
+    border-width: 0 0 2px 2px;
+    transform: rotate(-45deg) translateY(-2px);
+}
+
+.section-trigger:focus-visible,
+.section-options a:focus-visible {
+    outline: 2px solid #555;
+    outline-offset: -2px;
+}
+
+.section-heading {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    white-space: nowrap;
+    overflow: hidden;
+    clip-path: inset(50%);
+}
+

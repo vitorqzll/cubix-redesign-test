@@ -1,0 +1,39 @@
+STARBLOCKY – PATCH DAS PÁGINAS FINAIS
+===================================
+Aplicar sobre a versão atual do protótipo, depois dos patches de Clãs.
+Extraia o ZIP na raiz do projeto (a pasta que contém index.html),
+substituindo apenas os arquivos incluídos. Não é necessário instalar dependências.
+
+ABRIR COM LIVE SERVER:
+index.html#profile                 -> Recarga (confirmação de redirecionamento)
+index.html#recharge                -> Central de Recargas independente da navegação
+index.html#auth                    -> Login
+index.html#auth/register           -> Cadastro
+index.html#auth/verify             -> Verificação de e-mail
+index.html#auth/onboarding         -> Configuração inicial de perfil
+index.html#auth/recover            -> Recuperação de conta
+index.html#auth/redefine           -> Redefinição de senha
+index.html#auth/totp               -> Verificação em dois fatores
+privacy.html                       -> Política de Privacidade
+data-deletion.html                 -> Exclusão de dados
+
+O carregamento geral aparece ao abrir a plataforma e concluir o login de teste.
+O carregamento específico aparece ao entrar em #recharge. Seu fundo escuro
+acompanha a animação original. Para movimento reduzido, usa a imagem estática.
+
+Os seis pacotes, imagens de moedas e animação foram reaproveitados do Cubix
+em produção (commit d9b897427c07e353950a19bd46e40545715ae857).
+Os documentos legais e traduções existentes foram preservados, incluindo
+nome Cubix e data original em seus textos. Revisar antes da publicação.
+
+DEMONSTRAÇÃO LOCAL: não há integração com API, OAuth, e-mail, compra, cobrança,
+sessão real ou redefinição de senha. Use apenas informações fictícias.
+Código de teste: 123456. O saldo demonstrativo lê o mesmo estado dos clãs;
+prévia de compra não modifica o saldo. O personagem de onboarding é apenas
+uma representação de layout, não o viewer 3D definitivo. A foto selecionada
+é mostrada localmente e não é enviada ou persistida.
+
+TESTES: npm test (37 aprovados). A validação visual e os testes de interação
+no navegador devem ser feitos no Live Server: o Chromium da sessão estava
+indisponível. O CSS prevê desktop, tablet e celular.
+Não foram feitas alterações na produção.

@@ -1,0 +1,30 @@
+STARBLOCKY — PATCH RECARGA, SALDOS E PÁGINAS LEGAIS
+
+Aplicação: extraia o conteúdo deste ZIP diretamente na raiz do protótipo,
+sobre os arquivos do patch de Páginas Finais já aplicado. Aceite substituir
+os arquivos existentes. Use o mesmo servidor local e recarregue o navegador.
+
+O que mudou:
+- Central: seis novas artes transparentes, com espaço independente reservado
+  para imagem, quantidade e preço. Mesmos pacotes, valores e condições.
+- A moeda frontal foi renderizada a partir da geometria e textura do arquivo
+  STARBLOCKY_Moeda_Estrela.bbmodel. Os seis WebP enviados foram convertidos
+  em PNG transparente. Os nomes dos arquivos antigos foram mantidos para
+  conservar os caminhos existentes. Não foi usada geração de imagens por IA.
+- Destinatário: seleção da própria conta ou um amigo existente, pesquisa por ID
+  ou nome, com identificação do destinatário também na prévia da compra.
+- O saldo do protótipo é compartilhado com o sistema de clãs, incluindo doações.
+  No perfil, abaixo do username/ID. Na header: Jogos e Skins em todas as
+  resoluções; Eventos e Chat apenas em PC (acima de 1200 px).
+- Nas páginas legais, o menu de links/idioma passa para o botão à direita
+  em resoluções até 1200 px. Os textos e traduções legais foram preservados.
+
+Validação: npm test — 41 testes aprovados. Inclui novos testes de seleção do
+destinatário, sincronização de saldo, PNG RGBA e navegação legal.
+A inspeção visual responsiva em navegador não foi executada nesta sessão
+porque o executável Chromium não está instalado neste ambiente.
+O GIF de carregamento da central foi preservado; ainda utiliza a moeda antiga.
+
+Protótipo exclusivamente local: não realiza recargas, cobranças, transferências
+ou consultas reais de contas. A seleção de amigos usa os dados de demonstração.
+Nenhuma alteração em produção.

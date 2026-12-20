@@ -1,0 +1,30 @@
+STARBLOCKY — CLÃS V2 | PATCH INCREMENTAL
+
+Extraia este ZIP na raiz do projeto (a pasta que contém index.html),
+por cima da versão que já recebeu Starblocky-Clas-Patch.zip.
+Aceite substituir os arquivos existentes. Não substitua a pasta inteira.
+
+O patch contém apenas 5 arquivos de código/CSS alterados, 4 artes
+fornecidas pela equipe e este documento.
+
+- Tela inicial: resumo no topo e membros abaixo, nas três resoluções.
+  Cinco áreas de navegação; o resumo não é uma sexta aba.
+- Tarefas: ícones de informação e atualização; progresso ao lado da barra.
+- Loja: catálogo unificado, saldo no título, check cinza/adquirido e
+  check original/equipado. Viewer com área própria e catálogo rolável.
+- Ranking: medalhas originais de primeiro, segundo e terceiro lugares.
+- Header: pesquisa oculta no clã; notificações de convites/pedidos e
+  configurações para líderes, admins e moderadores.
+- Doações: progresso, doação sob demanda e histórico na mesma tela.
+- Amizades e configurações: cards com var(--gray-light).
+
+As rotas antigas de inventário, doação e histórico continuam válidas.
+O membro comum pode sair do clã pelo perfil do próprio clã.
+Os dados e a economia continuam sendo simulações locais, sem alterações
+no backend; o viewer utiliza o PNG da skin quando disponibilizado no
+campo skinRender. Sem PNG ou arte de catálogo, mantém placeholders.
+
+Validação: 33 testes automatizados passaram. Renderização por DOM
+simulado das 30 rotas de clã (exceto a conversa já existente) passou.
+O navegador local estava indisponível neste ambiente; a validação
+visual em PC, tablet e telefone deve ser feita no seu Live Server.

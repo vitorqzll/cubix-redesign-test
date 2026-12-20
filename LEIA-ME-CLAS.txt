@@ -1,0 +1,41 @@
+STARBLOCKY — PATCH DE CLÃS
+
+Aplicação
+Extraia os arquivos deste ZIP diretamente na raiz da versão atual do protótipo
+Starblocky, que já recebeu o patch do seletor de Eventos. Aceite a substituição.
+Não substitua o projeto inteiro nem aplique sobre o repositório de produção.
+
+Acesse: index.html#chat/clans
+
+A navegação principal tem somente cinco áreas:
+Tarefas, Loja, Ranking, Avisos e Bate-papo.
+Os pedidos, a exploração, as contribuições e as configurações são páginas de
+apoio, não novas sub-tabs. O seletor de Chat e o botão Voltar original foram
+mantidos. A sidebar interna no PC redimensiona de 260 a 480 px, sem ocultação.
+Duplo clique no divisor restaura a largura padrão.
+
+Dados de demonstração
+O arquivo js/data/clans.js contém dados fictícios locais, incluindo níveis,
+recompensas, itens, saldo, tarefas e ranking. Os cálculos, permissões, compra,
+transferência, exclusão e afins são apenas simulações; a API de produção deve
+ser a fonte de verdade quando o design for integrado. O progresso do gameplay
+não é registrado pelo protótipo. A confirmação de ações sensíveis usa DEMO,
+não sua senha verdadeira. A liderança solicitada fica pendente na demonstração.
+
+Imagens
+Nenhum ícone/arte novo foi criado. Os rankings usam números até recebermos os
+assets oficiais. Em js/data/clans.js, preencha RANK_IMAGES com as chaves 1, 2 e
+3 e os caminhos dos respectivos arquivos. CATALOG aceita image em cada item.
+Em js/data/conversations.js, PEOPLE[99].skinRender pode receber o caminho do
+PNG transparente da skin atual. Na ausência de imagens são usados placeholders
+neutros. O editor de emblemas é um editor de pixel art feito pelo jogador.
+
+Para simular a descoberta de clãs sem pertencer a um clã:
+- use os dados locais de demonstração e defina clan como null, members como []
+  e role como Membro na chave starblocky:clans:v1.
+- para restaurar o estado inicial, remova somente essa chave do localStorage
+  e recarregue a página. As conversas usam outra chave local.
+
+Validação
+Execute npm test na raiz. O protótipo foi testado no Chromium em oito tamanhos
+de viewport, incluindo 320 px, telefone vertical ou horizontal, tablets e PC.

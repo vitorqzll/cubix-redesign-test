@@ -1,0 +1,50 @@
+<section class="page page--chat-friends-blocked navigation-page sb-friends" data-page="chat-friends-blocked" data-friends-view="blocked" data-detail="true">
+    <div data-menu="chat"></div>
+
+    <div class="friends-layout">
+        <aside class="chat-list friends-navigation" aria-label="Amizades">
+            <nav class="friends-options">
+                <a href="#chat/friends" data-friends-nav="list">
+                    <span>Meus amigos</span>
+                </a>
+                <a href="#chat/friends/requests" data-friends-nav="requests">
+                    <span>Pedidos de amizade</span>
+                    <span class="friends-count" data-friends-requests-count hidden></span>
+                    <img class="friends-arrow" src="./assets/icons/back.svg" alt="">
+                </a>
+                <a href="#chat/friends/add" data-friends-nav="add">
+                    <span>Adicionar amigo</span>
+                    <img class="friends-arrow" src="./assets/icons/back.svg" alt="">
+                </a>
+                <a href="#chat/friends/group" data-friends-nav="group">
+                    <span>Criar grupo</span>
+                    <img class="friends-arrow" src="./assets/icons/back.svg" alt="">
+                </a>
+                <a href="#chat/friends/blocked" data-friends-nav="blocked" aria-current="page">
+                    <span>Jogadores bloqueados</span>
+                    <img class="friends-arrow" src="./assets/icons/back.svg" alt="">
+                </a>
+            </nav>
+        </aside>
+
+        <div class="friends-content">
+            <div class="friends-heading">
+                <a class="friends-back" href="#chat/friends">Voltar</a>
+                <h1>Jogadores bloqueados</h1>
+            </div>
+            <div class="friends-rows" data-friends-rows></div>
+            <p class="friends-status" data-friends-status role="status" hidden></p>
+        </div>
+    </div>
+
+    <dialog class="friends-dialog" data-friends-dialog aria-labelledby="friends-confirm-title" aria-describedby="friends-confirm-text">
+        <form method="dialog">
+            <h2 id="friends-confirm-title" data-friends-confirm-title></h2>
+            <p id="friends-confirm-text" data-friends-confirm-text></p>
+            <div class="friends-dialog-actions">
+                <button class="friends-button" value="cancel">Cancelar</button>
+                <button class="friends-button primary" value="confirm" data-friends-confirm>Confirmar</button>
+            </div>
+        </form>
+    </dialog>
+</section>

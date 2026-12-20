@@ -1,0 +1,21 @@
+STARBLOCKY — Seletor de seções do Chat
+
+Aplicação:
+1. Tenha o patch Starblocky-Chat-Conversas-Patch.zip já aplicado.
+2. Extraia este ZIP na raiz do projeto (pasta do index.html).
+3. Aceite as substituições. Se editou os arquivos abaixo manualmente, faça backup.
+4. Recarregue a página.
+
+Arquivos:
+  css/pages/chat.css         — layout e estilo do seletor
+  js/navigation.js          — montagem do seletor na navegação
+  js/chat-section-switcher.js — novo módulo de seleção e posicionamento
+
+Desktop e tablet horizontal amplo: seletor acima da pesquisa de conversas.
+Celular e tablet vertical: seletor no lugar do título da header.
+Conversa aberta em tela inteira: sem seletor, com o botão voltar existente.
+Amizades e Clãs: navegação funcional; conteúdo anterior preservado.
+
+Não altera o index.html, responsive.css, dados ou lógica das conversas.
+Validação: 27 testes automatizados e 9 tamanhos de tela no Chromium; fluxos
+de mensagens, busca, anexos, seleção de seção, teclado e navegação verificados.

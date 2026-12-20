@@ -1,0 +1,213 @@
+@charset "UTF-8";
+/* Estilos exclusivos de Jogos. Use .page--games para não afetar outras páginas. */
+.page--games {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+:root {
+  --gap: #E0E3E9;
+  --gray-medium: #cfcfcf;
+  --content: #FFFFFF;
+  --gray-light: #EEEFF3;
+  --green-main: #199E01;
+  --gree-sub: #22ff00;
+  --green-bsub: #E5FAE2;
+}
+
+.tittle {
+  display: flex;
+  flex-direction: column;
+}
+.tittle h1 {
+  font-size: 33px;
+}
+
+.amigos {
+  display: flex;
+  flex-direction: column;
+}
+.amigos .friends-list {
+  display: flex;
+  text-align: center;
+  align-items: center;
+  gap: 4rem;
+  overflow-x: auto;
+}
+.amigos .friends-list .friend, .amigos .friends-list .add-friend {
+  position: relative;
+  display: flex;
+  height: 120px;
+  width: 80px;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+}
+.amigos .friends-list .friend p, .amigos .friends-list .add-friend p {
+  margin: 0;
+}
+.amigos .friends-list .friend .avatar, .amigos .friends-list .add-friend .avatar {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  background-color: var(--gray-light);
+  flex-shrink: 0;
+  border: 2px solid var(--gap);
+}
+.amigos .friends-list .friend .on-line, .amigos .friends-list .add-friend .on-line {
+  border: 2px solid var(--gree-sub);
+}
+.amigos .friends-list .friend .playing, .amigos .friends-list .add-friend .playing {
+  border: 2px solid var(--green-main);
+}
+.amigos .friends-list .friend .status-icon, .amigos .friends-list .add-friend .status-icon {
+  position: absolute;
+  top: calc(80px - 1rem);
+  right: 0.6rem;
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  border: 1px solid var(--gray-light);
+  background-color: var(--gray-medium);
+}
+.amigos .friends-list .friend .status-icon.on-line, .amigos .friends-list .add-friend .status-icon.on-line {
+  background-color: var(--gree-sub);
+}
+.amigos .friends-list .friend .status-icon.playing, .amigos .friends-list .add-friend .status-icon.playing {
+  background-color: var(--green-main);
+}
+.amigos .friends-list .add-friend .avatar {
+  display: flex;
+  text-align: center;
+  align-items: center;
+  justify-content: center;
+}
+.amigos .friends-list .add-friend .avatar span {
+  font-weight: bold;
+  line-height: 1;
+  font-size: 50px;
+}
+
+.destaque {
+  display: flex;
+  flex-direction: column;
+}
+.destaque .main {
+  display: flex;
+  position: relative;
+  border: 2px solid var(--gap);
+  width: 100%;
+  background-color: var(--gray-light);
+  border-radius: 20px;
+  height: 500px;
+  overflow: hidden;
+}
+.destaque .main button {
+  display: flex;
+  position: absolute;
+  bottom: 2rem;
+  left: 2rem;
+  width: 230px;
+  height: 80px;
+  text-align: center;
+  align-items: center;
+  gap: 1rem;
+  padding: 10px 20px;
+  border-radius: 15px;
+  background-color: var(--green-main);
+  border: none;
+}
+.destaque .main button img {
+  height: 50px;
+}
+.destaque .main button span {
+  color: white;
+  font-size: 40px;
+  font-weight: bold;
+  line-height: 1;
+}
+.destaque .main .next {
+  display: flex;
+  position: absolute;
+  right: 1rem;
+  bottom: 1rem;
+  gap: 10px;
+}
+.destaque .main .next div {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+}
+.destaque .main .next .active {
+  background-color: #62666E;
+}
+.destaque .main .next .inactive {
+  background-color: #b8b8b9;
+}
+
+.games {
+  display: flex;
+  flex-direction: column;
+}
+.games .filters {
+  display: flex;
+  gap: 1rem;
+}
+.games .filters .filter {
+  background-color: var(--gray-light);
+  padding: 5px 15px;
+  border-radius: 10px;
+}
+.games .filters .active {
+  background-color: var(--green-bsub);
+  color: var(--green-main);
+}
+.games .games-list {
+  display: grid;
+  margin-top: 1rem;
+  grid-template-columns: 1fr 1fr 1fr 1fr;
+  gap: 2rem;
+}
+.games .games-list .game-card {
+  display: grid;
+  width: 300px;
+  height: 200px;
+  border-radius: 20px;
+  overflow: hidden;
+  grid-template-columns: 2fr;
+  grid-template-rows: 70% 15% 15%;
+}
+.games .games-list .game-card img {
+  background-color: var(--gray-light);
+  border-top-left-radius: 20px;
+  border-top-right-radius: 20px;
+  border-top: 2px solid var(--gap);
+  border-left: 2px solid var(--gap);
+  border-right: 2px solid var(--gap);
+}
+.games .games-list .game-card h1 {
+  font-size: 25px;
+  padding: 0 10px;
+}
+.games .games-list .game-card .details {
+  display: flex;
+  padding: 0 10px;
+  gap: 2rem;
+  text-align: center;
+  align-items: center;
+}
+.games .games-list .game-card .details span {
+  gap: 5px;
+  display: flex;
+  text-align: center;
+  align-items: center;
+}
+.games .games-list .game-card .details span img {
+  background-color: transparent;
+  height: 20px;
+  border: none;
+}
+.games .games-list .game-card .details span p {
+  margin: 0;
+}/*# sourceMappingURL=games.css.map */

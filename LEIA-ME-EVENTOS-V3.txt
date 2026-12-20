@@ -1,0 +1,61 @@
+STARBLOCKY — EVENTOS V3
+======================
+Patch para o protótipo local que já recebeu Starblocky-Eventos-V2-Patch.zip.
+
+INSTALAÇÃO
+1. Faça uma cópia de segurança da pasta atual, especialmente se editou eventos.css.
+2. Extraia este ZIP diretamente na pasta onde ficam index.html, css, js, pages e assets.
+3. Aceite a substituição dos arquivos correspondentes.
+4. Com o Live Server ligado, atualize a página com Ctrl+F5 e abra #eventos.
+
+ARQUIVOS
+  pages/eventos/evento.html
+  css/pages/eventos.css
+  js/pages/eventos.js
+  js/pages/eventos-activity.js
+  js/data/eventos.js
+  assets/icons/event-info.svg
+  assets/icons/event-check.svg
+
+O router, navigation.js, eventos-state.js, index.html, demais páginas e os
+estilos de listagem, novidades e torneios foram preservados. O módulo de
+eventos foi ajustado para preencher os novos elementos. Não é necessário
+alterar o backend nem executar o Cubix Validator para testar este protótipo.
+
+ARTES
+No arquivo js/data/eventos.js, cada evento possui:
+  banner: "",             // imagem da lista de eventos
+  background: "",         // imagem do cenário interno
+  backgroundTheme: "light" // use "dark" para fundo escuro
+
+Exemplo de cenário: background: "./assets/events/giro-fundo.webp".
+Para a arte de uma recompensa (ou missão), acrescente a propriedade image
+ao objeto da recompensa, preservando seus identificadores e demais campos:
+  image: "./assets/events/recompensas/traje.png"
+
+Os caminhos são relativos ao index.html, devem começar com ./assets/ e usar
+nomes sem espaços, com letras, números, hífens ou sublinhados. Extensões
+aceitas: png, webp, jpg e jpeg. Sem imagem, o espaço fica reservado; nenhuma
+recompensa é desenhada em CSS. O fundo ocupa o cenário e tem uma película
+semitransparente para preservar o contraste. O PNG é exibido sem distorção
+ou recorte (object-fit: contain).
+
+TAMANHOS PADRÃO (css/pages/eventos.css, bloco .page--eventos-evento)
+  Desktop: --reward-card-height: 190px; --reward-art-height: 112px;
+  Até 850px: 165px / 95px.
+  Até 500px: 155px / 88px.
+  Os prêmios principais são maiores e os cards crescem quando necessário.
+
+INFORMAÇÕES
+Cada evento tem um botão de informações no topo direito. O modal usa o
+título, a descrição (summary) e as regras (body) de js/data/eventos.js.
+Fecha pelo X, Escape ou clique no fundo escurecido.
+
+A roleta, missões, check-in, trocas, metas coletivas e jornada continuam
+demonstrativas. Os valores e recompensas não são reais, nem a regra de
+renovação diária está conectada ao servidor. Não foi feito deploy.
+
+VALIDAÇÃO
+20 testes automatizados do protótipo aprovados; conferência estática de
+seletores, templates, ícones, CSS e sintaxe JS. A conferência visual em
+Chromium fica para o Live Server local.

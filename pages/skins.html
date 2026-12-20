@@ -1,0 +1,389 @@
+<section class="page page--skins navigation-page" data-page="skins">
+  <div class="skins-layout">
+    <div class="skin-viewer">
+      <div class="viewer">
+        <!-- O viewer 3D existente será conectado aqui. -->
+        <div class="avatar-viewer" data-skin-viewer aria-label="Visualização do personagem"></div>
+
+        <div class="viewer-buttons">
+          <button type="button" disabled aria-label="Girar para a esquerda" title="Girar para a esquerda">↶</button>
+          <button type="button" disabled aria-label="Girar para a direita" title="Girar para a direita">↷</button>
+          <button type="button" disabled aria-label="Tela cheia" title="Tela cheia">⛶</button>
+          <button type="button" disabled aria-label="Personagem masculino" title="Personagem masculino">
+            <img src="./assets/icons/user.svg" alt="">
+          </button>
+          <button type="button" disabled aria-label="Personagem feminino" title="Personagem feminino">
+            <img src="./assets/icons/user.svg" alt="">
+          </button>
+        </div>
+      </div>
+
+      <div class="viewer-actions">
+        <button class="equip" type="button" disabled title="Equipar será conectado ao sistema de skins">Equipar</button>
+        <label class="favorite" title="Favoritar">
+          <input type="checkbox" class="sr-only" aria-label="Favoritar item">
+          <img src="./assets/icons/heart.svg" alt="">
+        </label>
+      </div>
+    </div>
+
+    <div class="skin-catalog">
+      <div class="skin-tabs" role="group" aria-label="Loja e inventário">
+        <label class="skin-choice">
+          <input class="sr-only" type="radio" name="skin-store" id="skins-official" checked>
+          <span class="desktop-label">Loja Oficial</span>
+          <span class="compact-label">Loja</span>
+        </label>
+        <label class="skin-choice">
+          <input class="sr-only" type="radio" name="skin-store" id="skins-ugc">
+          <span class="desktop-label">Loja UGC</span>
+          <span class="compact-label">UGC</span>
+        </label>
+        <label class="skin-choice">
+          <input class="sr-only" type="radio" name="skin-store" id="skins-inventory">
+          <span class="desktop-label">Inventário</span>
+          <span class="compact-label">Personalizar</span>
+        </label>
+      </div>
+
+      <div class="skin-categories" role="group" aria-label="Categorias">
+        <label class="skin-choice">
+          <input class="sr-only" type="radio" name="skin-category" id="skins-all">
+          <span>Todos</span>
+        </label>
+        <label class="skin-choice">
+          <input class="sr-only" type="radio" name="skin-category" id="skins-clothes" checked>
+          <span>Roupas</span>
+        </label>
+        <label class="skin-choice">
+          <input class="sr-only" type="radio" name="skin-category" id="skins-accessories">
+          <span>Acessórios</span>
+        </label>
+        <label class="skin-choice">
+          <input class="sr-only" type="radio" name="skin-category" id="skins-character">
+          <span>Personagem</span>
+        </label>
+      </div>
+
+      <div class="skin-subcategory-row">
+        <div class="skin-subcategory-list">
+          <div class="skin-subcategories" data-subcategories="clothes" role="group" aria-label="Subcategorias de roupas">
+            <label class="skin-choice">
+              <input class="sr-only" type="radio" name="skin-clothes" id="skins-clothes-all" checked>
+              <span>Todos</span>
+            </label>
+            <label class="skin-choice">
+              <input class="sr-only" type="radio" name="skin-clothes" id="skins-upper">
+              <span>Roupas superiores</span>
+            </label>
+            <label class="skin-choice">
+              <input class="sr-only" type="radio" name="skin-clothes" id="skins-lower">
+              <span>Roupas inferiores</span>
+            </label>
+            <label class="skin-choice">
+              <input class="sr-only" type="radio" name="skin-clothes" id="skins-hair">
+              <span>Cabelos</span>
+            </label>
+            <label class="skin-choice">
+              <input class="sr-only" type="radio" name="skin-clothes" id="skins-face">
+              <span>Rosto</span>
+            </label>
+            <label class="skin-choice" title="Skin completa">
+              <input class="sr-only" type="radio" name="skin-clothes" id="skins-sets">
+              <span>Conjuntos</span>
+            </label>
+          </div>
+
+          <div class="skin-subcategories" data-subcategories="accessories" role="group" aria-label="Subcategorias de acessórios">
+            <label class="skin-choice">
+              <input class="sr-only" type="radio" name="skin-accessories" id="skins-accessories-all" checked>
+              <span>Todos</span>
+            </label>
+            <label class="skin-choice">
+              <input class="sr-only" type="radio" name="skin-accessories" id="skins-hats">
+              <span>Chapéus</span>
+            </label>
+            <label class="skin-choice">
+              <input class="sr-only" type="radio" name="skin-accessories" id="skins-back">
+              <span>Costas</span>
+            </label>
+            <label class="skin-choice">
+              <input class="sr-only" type="radio" name="skin-accessories" id="skins-overhead">
+              <span>Acima da cabeça</span>
+            </label>
+            <label class="skin-choice">
+              <input class="sr-only" type="radio" name="skin-accessories" id="skins-tools">
+              <span>Ferramentas</span>
+            </label>
+          </div>
+
+          <div class="skin-subcategories" data-subcategories="character" role="group" aria-label="Subcategorias de personagem">
+            <label class="skin-choice">
+              <input class="sr-only" type="radio" name="skin-character" id="skins-character-all" checked>
+              <span>Todos</span>
+            </label>
+            <label class="skin-choice">
+              <input class="sr-only" type="radio" name="skin-character" id="skins-avatars">
+              <span>Avatares</span>
+            </label>
+            <label class="skin-choice">
+              <input class="sr-only" type="radio" name="skin-character" id="skins-skin-tones">
+              <span>Tons de pele</span>
+            </label>
+            <label class="skin-choice">
+              <input class="sr-only" type="radio" name="skin-character" id="skins-backgrounds">
+              <span>Planos de fundo</span>
+            </label>
+            <label class="skin-choice">
+              <input class="sr-only" type="radio" name="skin-character" id="skins-effects">
+              <span>Efeitos</span>
+            </label>
+            <label class="skin-choice">
+              <input class="sr-only" type="radio" name="skin-character" id="skins-animations">
+              <span>Animações</span>
+            </label>
+            <label class="skin-choice">
+              <input class="sr-only" type="radio" name="skin-character" id="skins-emotes">
+              <span>Emotes</span>
+            </label>
+          </div>
+
+        </div>
+        <details class="skin-filter-menu">
+          <summary class="skin-filters" aria-label="Filtros" title="Filtros">
+            <img src="./assets/icons/filter.svg" alt="">
+          </summary>
+          <div class="skin-filter-options" role="group" aria-label="Filtrar por posse">
+            <label>
+              <input type="radio" name="skin-ownership" value="all" checked>
+              Todos os itens
+            </label>
+            <label>
+              <input type="radio" name="skin-ownership" value="owned">
+              Adquiridos
+            </label>
+            <label>
+              <input type="radio" name="skin-ownership" value="unowned">
+              Não adquiridos
+            </label>
+          </div>
+        </details>
+      </div>
+
+      <!-- Cards demonstrativos. Coloque o PNG de cada item dentro de .item-art. -->
+      <div class="skin-items" role="group" aria-label="Itens do catálogo">
+        <label class="skin-item" data-store="official" data-category="clothes" data-type="upper" data-owned>
+          <input class="sr-only" type="radio" name="skin-item" value="item-01" checked>
+          <span class="item-art"></span>
+          <strong>Item 01</strong>
+          <img class="item-check" src="./assets/icons/event-check.svg" alt="">
+        </label>
+        <label class="skin-item" data-store="official" data-category="clothes" data-type="upper" data-owned>
+          <input class="sr-only" type="radio" name="skin-item" value="item-02">
+          <span class="item-art"></span>
+          <strong>Item 02</strong>
+          <img class="item-check" src="./assets/icons/event-check.svg" alt="">
+        </label>
+        <label class="skin-item" data-store="official" data-category="clothes" data-type="upper">
+          <input class="sr-only" type="radio" name="skin-item" value="item-03">
+          <span class="item-art"></span>
+          <strong>Item 03</strong>
+          <img class="item-check" src="./assets/icons/event-check.svg" alt="">
+        </label>
+        <label class="skin-item" data-store="official" data-category="clothes" data-type="upper">
+          <input class="sr-only" type="radio" name="skin-item" value="item-04">
+          <span class="item-art"></span>
+          <strong>Item 04</strong>
+          <img class="item-check" src="./assets/icons/event-check.svg" alt="">
+        </label>
+        <label class="skin-item" data-store="official" data-category="clothes" data-type="upper">
+          <input class="sr-only" type="radio" name="skin-item" value="item-05">
+          <span class="item-art"></span>
+          <strong>Item 05</strong>
+          <img class="item-check" src="./assets/icons/event-check.svg" alt="">
+        </label>
+        <label class="skin-item" data-store="official" data-category="clothes" data-type="lower" data-owned>
+          <input class="sr-only" type="radio" name="skin-item" value="item-06">
+          <span class="item-art"></span>
+          <strong>Item 06</strong>
+          <img class="item-check" src="./assets/icons/event-check.svg" alt="">
+        </label>
+        <label class="skin-item" data-store="official" data-category="clothes" data-type="lower">
+          <input class="sr-only" type="radio" name="skin-item" value="item-07">
+          <span class="item-art"></span>
+          <strong>Item 07</strong>
+          <img class="item-check" src="./assets/icons/event-check.svg" alt="">
+        </label>
+        <label class="skin-item" data-store="official" data-category="clothes" data-type="hair" data-owned>
+          <input class="sr-only" type="radio" name="skin-item" value="item-08">
+          <span class="item-art"></span>
+          <strong>Item 08</strong>
+          <img class="item-check" src="./assets/icons/event-check.svg" alt="">
+        </label>
+        <label class="skin-item" data-store="official" data-category="clothes" data-type="face" data-owned>
+          <input class="sr-only" type="radio" name="skin-item" value="item-09">
+          <span class="item-art"></span>
+          <strong>Item 09</strong>
+          <img class="item-check" src="./assets/icons/event-check.svg" alt="">
+        </label>
+        <label class="skin-item" data-store="official" data-category="clothes" data-type="sets" data-owned>
+          <input class="sr-only" type="radio" name="skin-item" value="item-10">
+          <span class="item-art"></span>
+          <strong>Item 10</strong>
+          <img class="item-check" src="./assets/icons/event-check.svg" alt="">
+        </label>
+        <label class="skin-item" data-store="official" data-category="accessories" data-type="hats" data-owned>
+          <input class="sr-only" type="radio" name="skin-item" value="item-11">
+          <span class="item-art"></span>
+          <strong>Item 11</strong>
+          <img class="item-check" src="./assets/icons/event-check.svg" alt="">
+        </label>
+        <label class="skin-item" data-store="official" data-category="accessories" data-type="back" data-owned>
+          <input class="sr-only" type="radio" name="skin-item" value="item-12">
+          <span class="item-art"></span>
+          <strong>Item 12</strong>
+          <img class="item-check" src="./assets/icons/event-check.svg" alt="">
+        </label>
+        <label class="skin-item" data-store="official" data-category="accessories" data-type="overhead" data-owned>
+          <input class="sr-only" type="radio" name="skin-item" value="item-13">
+          <span class="item-art"></span>
+          <strong>Item 13</strong>
+          <img class="item-check" src="./assets/icons/event-check.svg" alt="">
+        </label>
+        <label class="skin-item" data-store="official" data-category="accessories" data-type="tools" data-owned>
+          <input class="sr-only" type="radio" name="skin-item" value="item-14">
+          <span class="item-art"></span>
+          <strong>Item 14</strong>
+          <img class="item-check" src="./assets/icons/event-check.svg" alt="">
+        </label>
+        <label class="skin-item" data-store="official" data-category="character" data-type="avatars" data-owned>
+          <input class="sr-only" type="radio" name="skin-item" value="item-15">
+          <span class="item-art"></span>
+          <strong>Item 15</strong>
+          <img class="item-check" src="./assets/icons/event-check.svg" alt="">
+        </label>
+        <label class="skin-item" data-store="official" data-category="character" data-type="skin-tones" data-owned>
+          <input class="sr-only" type="radio" name="skin-item" value="item-16">
+          <span class="item-art"></span>
+          <strong>Item 16</strong>
+          <img class="item-check" src="./assets/icons/event-check.svg" alt="">
+        </label>
+        <label class="skin-item" data-store="official" data-category="character" data-type="backgrounds" data-owned>
+          <input class="sr-only" type="radio" name="skin-item" value="item-17">
+          <span class="item-art"></span>
+          <strong>Item 17</strong>
+          <img class="item-check" src="./assets/icons/event-check.svg" alt="">
+        </label>
+        <label class="skin-item" data-store="official" data-category="character" data-type="effects" data-owned>
+          <input class="sr-only" type="radio" name="skin-item" value="item-18">
+          <span class="item-art"></span>
+          <strong>Item 18</strong>
+          <img class="item-check" src="./assets/icons/event-check.svg" alt="">
+        </label>
+        <label class="skin-item" data-store="official" data-category="character" data-type="animations" data-owned>
+          <input class="sr-only" type="radio" name="skin-item" value="item-19">
+          <span class="item-art"></span>
+          <strong>Item 19</strong>
+          <img class="item-check" src="./assets/icons/event-check.svg" alt="">
+        </label>
+        <label class="skin-item" data-store="official" data-category="character" data-type="emotes" data-owned>
+          <input class="sr-only" type="radio" name="skin-item" value="item-20">
+          <span class="item-art"></span>
+          <strong>Item 20</strong>
+          <img class="item-check" src="./assets/icons/event-check.svg" alt="">
+        </label>
+        <label class="skin-item" data-store="ugc" data-category="clothes" data-type="upper" data-owned>
+          <input class="sr-only" type="radio" name="skin-item" value="item-21">
+          <span class="item-art"></span>
+          <strong>Item 21</strong>
+          <img class="item-check" src="./assets/icons/event-check.svg" alt="">
+        </label>
+        <label class="skin-item" data-store="ugc" data-category="clothes" data-type="lower">
+          <input class="sr-only" type="radio" name="skin-item" value="item-22">
+          <span class="item-art"></span>
+          <strong>Item 22</strong>
+          <img class="item-check" src="./assets/icons/event-check.svg" alt="">
+        </label>
+        <label class="skin-item" data-store="ugc" data-category="clothes" data-type="hair">
+          <input class="sr-only" type="radio" name="skin-item" value="item-23">
+          <span class="item-art"></span>
+          <strong>Item 23</strong>
+          <img class="item-check" src="./assets/icons/event-check.svg" alt="">
+        </label>
+        <label class="skin-item" data-store="ugc" data-category="clothes" data-type="face">
+          <input class="sr-only" type="radio" name="skin-item" value="item-24">
+          <span class="item-art"></span>
+          <strong>Item 24</strong>
+          <img class="item-check" src="./assets/icons/event-check.svg" alt="">
+        </label>
+        <label class="skin-item" data-store="ugc" data-category="clothes" data-type="sets">
+          <input class="sr-only" type="radio" name="skin-item" value="item-25">
+          <span class="item-art"></span>
+          <strong>Item 25</strong>
+          <img class="item-check" src="./assets/icons/event-check.svg" alt="">
+        </label>
+        <label class="skin-item" data-store="ugc" data-category="accessories" data-type="hats">
+          <input class="sr-only" type="radio" name="skin-item" value="item-26">
+          <span class="item-art"></span>
+          <strong>Item 26</strong>
+          <img class="item-check" src="./assets/icons/event-check.svg" alt="">
+        </label>
+        <label class="skin-item" data-store="ugc" data-category="accessories" data-type="back">
+          <input class="sr-only" type="radio" name="skin-item" value="item-27">
+          <span class="item-art"></span>
+          <strong>Item 27</strong>
+          <img class="item-check" src="./assets/icons/event-check.svg" alt="">
+        </label>
+        <label class="skin-item" data-store="ugc" data-category="accessories" data-type="overhead">
+          <input class="sr-only" type="radio" name="skin-item" value="item-28">
+          <span class="item-art"></span>
+          <strong>Item 28</strong>
+          <img class="item-check" src="./assets/icons/event-check.svg" alt="">
+        </label>
+        <label class="skin-item" data-store="ugc" data-category="accessories" data-type="tools">
+          <input class="sr-only" type="radio" name="skin-item" value="item-29">
+          <span class="item-art"></span>
+          <strong>Item 29</strong>
+          <img class="item-check" src="./assets/icons/event-check.svg" alt="">
+        </label>
+        <label class="skin-item" data-store="ugc" data-category="character" data-type="avatars">
+          <input class="sr-only" type="radio" name="skin-item" value="item-30">
+          <span class="item-art"></span>
+          <strong>Item 30</strong>
+          <img class="item-check" src="./assets/icons/event-check.svg" alt="">
+        </label>
+        <label class="skin-item" data-store="ugc" data-category="character" data-type="skin-tones">
+          <input class="sr-only" type="radio" name="skin-item" value="item-31">
+          <span class="item-art"></span>
+          <strong>Item 31</strong>
+          <img class="item-check" src="./assets/icons/event-check.svg" alt="">
+        </label>
+        <label class="skin-item" data-store="ugc" data-category="character" data-type="backgrounds">
+          <input class="sr-only" type="radio" name="skin-item" value="item-32">
+          <span class="item-art"></span>
+          <strong>Item 32</strong>
+          <img class="item-check" src="./assets/icons/event-check.svg" alt="">
+        </label>
+        <label class="skin-item" data-store="ugc" data-category="character" data-type="effects">
+          <input class="sr-only" type="radio" name="skin-item" value="item-33">
+          <span class="item-art"></span>
+          <strong>Item 33</strong>
+          <img class="item-check" src="./assets/icons/event-check.svg" alt="">
+        </label>
+        <label class="skin-item" data-store="ugc" data-category="character" data-type="animations">
+          <input class="sr-only" type="radio" name="skin-item" value="item-34">
+          <span class="item-art"></span>
+          <strong>Item 34</strong>
+          <img class="item-check" src="./assets/icons/event-check.svg" alt="">
+        </label>
+        <label class="skin-item" data-store="ugc" data-category="character" data-type="emotes">
+          <input class="sr-only" type="radio" name="skin-item" value="item-35">
+          <span class="item-art"></span>
+          <strong>Item 35</strong>
+          <img class="item-check" src="./assets/icons/event-check.svg" alt="">
+        </label>
+      </div>
+      <p class="skin-empty" data-skin-empty hidden>Nenhum item encontrado.</p>
+    </div>
+  </div>
+</section>

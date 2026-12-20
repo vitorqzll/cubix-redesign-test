@@ -1,0 +1,1514 @@
+/* Clãs — estrutura, controles e páginas internas. */
+
+.app-shell .app-content:has(> .sb-clans) {
+    padding: 0;
+    overflow: hidden;
+}
+
+.sb-clans {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    max-width: none;
+    height: 100%;
+    min-height: 0;
+    color: #141414;
+    background-color: var(--content);
+}
+
+.sb-clans [hidden] {
+    display: none !important;
+}
+
+.sb-clans a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.sb-clans button:not(.section-trigger),
+.sb-clans input,
+.sb-clans select,
+.sb-clans textarea {
+    font: inherit;
+    color: inherit;
+}
+
+.sb-clans button,
+.sb-clans select {
+    cursor: pointer;
+}
+
+.sb-clans button:disabled {
+    opacity: 0.5;
+    cursor: default;
+}
+
+.sb-clans :focus-visible {
+    outline: 2px solid var(--green-main);
+    outline-offset: 2px;
+}
+
+.sb-clans h1,
+.sb-clans h2,
+.sb-clans h3,
+.sb-clans p {
+    margin: 0;
+    overflow-wrap: anywhere;
+}
+
+.sb-clans h1 {
+    font-size: 25px;
+    font-weight: 600;
+    line-height: 1.3;
+}
+
+.sb-clans h2 {
+    font-size: 20px;
+    font-weight: 600;
+}
+
+.sb-clans h3 {
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.sb-clans p,
+.sb-clans small {
+    color: #686b70;
+}
+
+.sb-clans small {
+    font-size: 14px;
+}
+
+/* Painéis e navegação */
+
+.clans-layout {
+    display: flex;
+    flex: 1;
+    width: 100%;
+    min-width: 0;
+    min-height: 0;
+    overflow: hidden;
+}
+
+.clans-sidebar {
+    width: 25%;
+    min-width: 260px;
+    max-width: 340px;
+}
+
+.clans-sidebar [data-clan-navigation] {
+    overflow-y: auto;
+}
+
+.clan-nav-body {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 12px 14px;
+}
+
+.clan-nav-links {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.clan-nav-link {
+    display: block;
+    padding: 11px 12px;
+    border-radius: 10px;
+    font-size: 16px;
+    font-weight: 500;
+}
+
+.clan-nav-link:hover,
+.clan-nav-link[aria-current="page"] {
+    background-color: var(--gray-light);
+}
+
+.clans-content {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    flex: 1;
+    gap: 16px;
+    min-width: 0;
+    min-height: 0;
+    padding: 22px 28px;
+    overflow-y: auto;
+    overflow-x: hidden;
+    overscroll-behavior-y: contain;
+}
+
+.clans-content > * {
+    flex-shrink: 0;
+}
+
+.clan-heading {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    min-height: 40px;
+}
+
+.clan-heading h1 {
+    flex: 1;
+    min-width: 0;
+}
+
+.clan-heading .back-icon {
+    align-self: center;
+    margin-left: -8px;
+}
+
+.clan-line,
+.clan-explore-controls {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    min-width: 0;
+}
+
+.clan-home-grid,
+.clan-members {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    min-width: 0;
+    width: 100%;
+}
+
+.clan-home-discover {
+    display: flex;
+    justify-content: flex-start;
+}
+
+.clan-block,
+.clan-summary,
+.clan-notice {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    min-width: 0;
+    padding: 18px;
+    border-radius: 14px;
+    background-color: #f6f7fa;
+}
+
+.clan-summary {
+    padding: 20px;
+    gap: 18px;
+    background-color: var(--gray-light);
+}
+
+.clan-members [data-filter-result] {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.clan-members .clan-member {
+    background-color: var(--gray-light);
+    border: none;
+    border-radius: 12px;
+    padding: 12px;
+}
+
+.clan-summary-top {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    min-width: 0;
+}
+
+.clan-summary-name {
+    flex: 1;
+    min-width: 0;
+}
+
+.clan-summary .clan-summary-top {
+    align-items: stretch;
+    flex-wrap: nowrap;
+}
+
+.clan-summary-avatar {
+    display: flex;
+    flex-shrink: 0;
+    width: 100px;
+}
+
+.clan-summary-avatar .clan-emblem {
+    width: 100%;
+    height: auto;
+    min-height: 100px;
+}
+
+.clan-summary .clan-summary-name {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 10px;
+    min-width: 0;
+}
+
+.clan-summary .clan-actions p {
+    white-space: nowrap;
+}
+
+.clan-summary .clan-level {
+    align-self: flex-start;
+}
+
+.clan-emblem {
+    display: inline-flex;
+    flex: 0 0 auto;
+    align-items: center;
+    justify-content: center;
+    width: 78px;
+    height: 78px;
+    border-radius: 14px;
+    background-color: #dfe1e6;
+    color: #545960;
+    font-size: 22px;
+    font-weight: 600;
+    overflow: hidden;
+}
+
+.clan-emblem img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    image-rendering: pixelated;
+}
+
+.clan-level {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    flex-shrink: 0;
+    gap: 3px;
+    padding: 10px 12px;
+    border: none;
+    background-color: #e4e6eb;
+    border-radius: 10px;
+    font-weight: 600;
+    text-align: center;
+}
+
+.clan-level small {
+    font-weight: 400;
+}
+
+.clan-progress-label {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 14px;
+}
+
+.clan-progress-label strong {
+    flex-shrink: 0;
+}
+
+.clan-progress-label progress {
+    flex: 1;
+    min-width: 0;
+}
+
+.clan-donation-form {
+    padding: 16px;
+    border-radius: 12px;
+    background-color: var(--content);
+}
+
+.sb-clans progress {
+    display: block;
+    width: 100%;
+    height: 8px;
+    border: none;
+    border-radius: 10px;
+    background-color: #e0e3e9;
+    accent-color: #199e01;
+    overflow: hidden;
+}
+
+.sb-clans progress::-webkit-progress-bar {
+    background-color: #e0e3e9;
+}
+
+.sb-clans progress::-webkit-progress-value {
+    background-color: var(--green-main);
+    border-radius: 10px;
+}
+
+.clan-shortcuts {
+    display: none;
+}
+
+.clan-description,
+.clan-notice p {
+    white-space: pre-wrap;
+    line-height: 1.5;
+}
+
+.clan-tags,
+.clan-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.clan-tags span {
+    padding: 4px 9px;
+    border-radius: 7px;
+    background-color: #e5e7ec;
+    font-size: 14px;
+    color: #53575e;
+}
+
+/* Controles */
+
+.sb-clans :where(button:not(.back-icon):not(.clan-level):not([data-color]):not(.section-trigger)),
+.clan-primary,
+.clan-secondary,
+.clan-danger {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 40px;
+    padding: 8px 13px;
+    border: 0;
+    border-radius: 9px;
+    background-color: var(--gray-light);
+    color: #141414;
+    font-size: 15px;
+    font-weight: 500;
+    text-align: center;
+    text-decoration: none;
+}
+
+.sb-clans .clan-primary,
+.sb-clans button.clan-primary {
+    background-color: #199e01;
+    color: #fff;
+}
+
+.sb-clans .clan-danger,
+.sb-clans button.clan-danger {
+    background-color: #b72c38;
+    color: #fff;
+}
+
+.sb-clans button.clan-danger-text {
+    color: #b72c38;
+    background: transparent;
+}
+
+.clan-text-link {
+    font-size: 14px;
+    font-weight: 500;
+    white-space: nowrap;
+    text-decoration: underline !important;
+    text-underline-offset: 3px;
+}
+
+.sb-clans button:not(:disabled):hover,
+.clan-primary:hover,
+.clan-secondary:hover {
+    filter: brightness(0.95);
+}
+
+.clan-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    padding: 3px;
+    border-radius: 12px;
+    background-color: #f4f5f8;
+}
+
+.sb-clans .clan-tabs button {
+    flex: 1;
+    min-width: 0;
+    background-color: transparent;
+    white-space: nowrap;
+}
+
+.sb-clans .clan-tabs button[aria-pressed="true"] {
+    background-color: #fff;
+    box-shadow: 0 1px 4px #0001;
+    font-weight: 600;
+}
+
+.clan-form {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 14px;
+    width: 100%;
+    max-width: 720px;
+}
+
+.clan-field {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    font-size: 15px;
+    font-weight: 500;
+}
+
+.sb-clans input:not([type="checkbox"]):not([type="range"]):not([type="color"]),
+.sb-clans select,
+.sb-clans textarea {
+    width: 100%;
+    min-width: 0;
+    min-height: 42px;
+    padding: 9px 12px;
+    border: 1px solid transparent;
+    border-radius: 9px;
+    background-color: var(--gray-light);
+    font-size: 16px;
+}
+
+.sb-clans textarea {
+    min-height: 100px;
+    resize: vertical;
+}
+
+.sb-clans .clan-line select,
+.sb-clans .clan-member select {
+    width: auto;
+    max-width: 54%;
+}
+
+.sb-clans input[type="range"] {
+    width: 100%;
+    accent-color: var(--green-main);
+}
+
+.clan-form > .clan-primary,
+.clan-form > .clan-danger {
+    align-self: flex-start;
+    min-width: 160px;
+}
+
+.clan-muted,
+.clan-empty {
+    color: #686b70;
+    font-size: 15px;
+}
+
+.clan-empty {
+    padding: 16px 0;
+}
+
+.clan-warning {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 16px;
+    border-radius: 10px;
+    background-color: #fff0ef;
+    color: #8e2832;
+}
+
+.clan-warning button {
+    align-self: flex-start;
+}
+
+.clan-footer {
+    display: flex;
+    justify-content: center;
+    margin-top: auto;
+    padding: 10px 0;
+}
+
+.clan-footer button {
+    width: 100%;
+    max-width: 440px;
+}
+
+/* Membros, exploração e informações */
+
+.clan-member {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+    min-height: 70px;
+    padding: 10px 4px;
+    border-bottom: 1px solid #f0f1f3;
+}
+
+a.clan-member:hover {
+    background-color: #f6f7fa;
+    border-radius: 10px;
+}
+
+.clan-avatar {
+    position: relative;
+    display: inline-flex;
+    flex: 0 0 auto;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background-color: #e1e3e7;
+    color: #64686f;
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.clan-avatar.online::after {
+    position: absolute;
+    right: 0;
+    bottom: 1px;
+    width: 12px;
+    height: 12px;
+    border: 2px solid white;
+    border-radius: 50%;
+    background-color: var(--green-main);
+    content: "";
+}
+
+.clan-person-text {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    min-width: 0;
+    gap: 2px;
+}
+
+.clan-person-text strong {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.clan-online {
+    color: #199e01;
+}
+
+.clan-points {
+    flex-shrink: 0;
+    font-size: 15px;
+    white-space: nowrap;
+}
+
+.clan-points small {
+    font-weight: 400;
+}
+
+.clan-explore-list {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-content: start;
+    gap: 12px;
+}
+
+.clan-discover-card {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 16px;
+    border-radius: 12px;
+    background-color: var(--gray-light);
+}
+
+.clan-discover-card:hover {
+    background-color: #e5e7eb;
+}
+
+.clan-discover-head {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.clan-discover-head .clan-emblem {
+    width: 58px;
+    height: 58px;
+    font-size: 16px;
+    border-radius: 10px;
+}
+
+.clan-discover-head > div {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.clan-discover-head > div strong {
+    overflow-wrap: anywhere;
+}
+
+.clan-discover-head .clan-discover-meta {
+    flex: 0 0 auto;
+    align-items: flex-end;
+    text-align: right;
+}
+
+.clan-discover-card p {
+    font-size: 15px;
+    line-height: 1.4;
+}
+
+.clan-leaders {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+}
+
+.clan-leaders a {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    min-width: 80px;
+    text-align: center;
+}
+
+.clan-leaders .clan-avatar {
+    width: 64px;
+    height: 64px;
+}
+
+/* Tarefas */
+
+.clan-task-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.clan-task {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 15px;
+    border-radius: 12px;
+    background-color: #f5f6f9;
+}
+
+.clan-grade {
+    display: flex;
+    flex: 0 0 auto;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    border-radius: 10px;
+    background-color: #e0e3e9;
+    font-size: 20px;
+    font-weight: 600;
+}
+
+.clan-task-copy {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 5px;
+    min-width: 0;
+}
+
+.clan-task-copy strong {
+    overflow-wrap: anywhere;
+}
+
+.clan-task-progress {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    max-width: 420px;
+}
+
+.clan-task-progress progress {
+    flex: 1;
+    min-width: 0;
+}
+
+.clan-task-progress small {
+    flex-shrink: 0;
+    white-space: nowrap;
+}
+
+.sb-clans .clan-icon-button {
+    width: 40px;
+    height: 40px;
+    min-height: 40px;
+    padding: 8px;
+    flex-shrink: 0;
+}
+
+.clan-icon-button img {
+    width: 24px;
+    height: 24px;
+    object-fit: contain;
+}
+
+.clan-heading .clan-icon-button {
+    background-color: transparent;
+}
+
+.clan-timer {
+    font-size: 15px;
+    flex-wrap: wrap;
+}
+
+/* Loja e ranking */
+
+.clan-shop-balance {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 2px;
+    white-space: nowrap;
+}
+
+.clan-shop-balance strong {
+    font-size: 20px;
+}
+
+.sb-clans[data-shop="true"] .clans-content {
+    overflow: hidden;
+}
+
+.clan-shop-layout {
+    display: grid;
+    flex: 1;
+    grid-template-columns: minmax(270px, 1fr) minmax(0, 2.3fr);
+    grid-template-rows: minmax(0, 1fr);
+    min-height: 0;
+    gap: 16px;
+    align-items: stretch;
+}
+
+.clan-skin-preview {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 0;
+    min-height: 0;
+    padding: 16px;
+    border-radius: 12px;
+    background-color: var(--gray-light);
+    overflow: hidden;
+    text-align: center;
+}
+
+.clan-shop-items {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    min-width: 0;
+    min-height: 0;
+    overflow: hidden;
+}
+
+.clan-shop-items .clan-tabs {
+    flex-shrink: 0;
+}
+
+.sb-clans .clan-shop-items .clan-tabs button {
+    flex: 1 1 105px;
+    padding: 8px;
+}
+
+.clan-products {
+    display: grid;
+    flex: 1;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    align-content: start;
+    min-height: 0;
+    gap: 10px;
+    overflow-y: auto;
+    overflow-x: hidden;
+}
+
+.clan-product {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-width: 0;
+    padding: 10px;
+    border-radius: 12px;
+    background-color: #f5f6f9;
+}
+
+.clan-product-image {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    aspect-ratio: 1;
+    border-radius: 8px;
+    background-color: #e2e4e9;
+    color: #686b70;
+    font-size: 13px;
+    text-align: center;
+}
+
+.clan-product-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.clan-product strong {
+    overflow-wrap: anywhere;
+}
+
+.clan-product button {
+    margin-top: auto;
+}
+
+.sb-clans .clan-product-check {
+    position: absolute;
+    right: 5px;
+    top: 5px;
+    width: 36px;
+    height: 36px;
+    min-height: 36px;
+    padding: 5px;
+    background-color: transparent;
+}
+
+.clan-product-check img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.clan-product-check[aria-pressed="false"] img {
+    filter: grayscale(1);
+}
+
+.clan-rank-row,
+.clan-own-rank {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    min-height: 80px;
+    padding: 9px 12px;
+    border-bottom: 1px solid #f0f1f3;
+}
+
+.clan-rank-row:hover,
+.clan-rank-row.own {
+    background-color: #f6f7fa;
+    border-radius: 10px;
+}
+
+.clan-rank-position {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    overflow: hidden;
+    flex-shrink: 0;
+    font-size: 22px;
+    font-weight: 600;
+    text-align: center;
+}
+
+.clan-rank-row .clan-emblem,
+.clan-own-rank .clan-emblem {
+    width: 58px;
+    height: 58px;
+    font-size: 16px;
+    border-radius: 10px;
+}
+
+.clan-rank-tier {
+    flex-shrink: 0;
+    font-size: 15px;
+    color: #545961;
+}
+
+.clan-own-rank {
+    position: sticky;
+    bottom: -22px;
+    margin-top: auto;
+    border: 1px solid var(--gap);
+    border-radius: 12px;
+    background-color: var(--gray-light);
+}
+
+.clan-own-rank > span:first-child {
+    font-size: 21px;
+    font-weight: 600;
+    color: #199e01;
+}
+
+.clan-own-rank > div {
+    display: flex;
+    flex-direction: column;
+}
+
+/* Contribuições e administração */
+
+.clan-metrics {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.clan-metrics > div {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    min-width: 110px;
+    gap: 4px;
+}
+
+.clan-metrics strong {
+    font-size: 22px;
+    font-weight: 600;
+}
+
+.clan-settings-list {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+}
+
+.clan-option {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    min-height: 56px;
+    padding: 12px 16px;
+    border-radius: 12px;
+    background-color: var(--gray-light);
+    font-weight: 500;
+}
+
+.clan-option:hover {
+    background-color: #e8e9ed;
+}
+
+.clan-permission {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    min-height: 42px;
+    border-bottom: 1px solid #e9ebef;
+}
+
+.clan-permission input {
+    position: relative;
+    appearance: none;
+    flex: 0 0 auto;
+    width: 42px;
+    height: 24px;
+    margin: 0;
+    border-radius: 20px;
+    background-color: #b7bac1;
+    transition: background-color 0.15s;
+    cursor: pointer;
+}
+
+.clan-permission input::after {
+    position: absolute;
+    top: 3px;
+    left: 3px;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background-color: #fff;
+    content: "";
+    transition: transform 0.15s;
+}
+
+.clan-permission input:checked {
+    background-color: #199e01;
+}
+
+.clan-permission input:checked::after {
+    transform: translateX(18px);
+}
+
+.clan-grade-options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.clan-grade-options label {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    padding: 6px 10px;
+    background-color: #e7e9ee;
+    border-radius: 8px;
+}
+
+.clan-grade-options input {
+    accent-color: var(--green-main);
+}
+
+/* Editor de emblema, diálogo e feedback */
+
+.clan-editor {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: start;
+    gap: 18px;
+    max-width: 780px;
+}
+
+.clan-editor canvas {
+    width: 100%;
+    max-width: 420px;
+    aspect-ratio: 1;
+    border: 1px solid #d9dce2;
+    border-radius: 8px;
+    image-rendering: pixelated;
+    touch-action: none;
+    cursor: crosshair;
+    background-color: #fff;
+    background-image: conic-gradient(#e1e3e7 25%, #fff 0 50%, #e1e3e7 0 75%, #fff 0);
+    background-size: 24px 24px;
+}
+
+.clan-editor-tools {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.clan-palette {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px;
+}
+
+.clan-palette button,
+.clan-palette input {
+    width: 38px;
+    height: 38px;
+    padding: 0;
+    border: 1px solid #a9adb5;
+    border-radius: 8px;
+}
+
+.clan-palette button[aria-pressed="true"],
+.clan-editor button[aria-pressed="true"] {
+    outline: 2px solid #199e01;
+    outline-offset: 2px;
+}
+
+.clans-dialog {
+    width: 92%;
+    max-width: 520px;
+    max-height: 85%;
+    padding: 22px;
+    border: 0;
+    border-radius: 15px;
+    color: #141414;
+    background: white;
+    overflow: auto;
+}
+
+.clans-dialog::backdrop {
+    background: #0006;
+}
+
+.clans-dialog form {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.clans-dialog .clan-actions {
+    justify-content: flex-end;
+}
+
+.clan-level-list {
+    max-height: 390px;
+    overflow-y: auto;
+}
+
+.clan-level-list .clan-line {
+    padding: 9px 6px;
+    border-bottom: 1px solid #eee;
+}
+
+.clan-level-list .current {
+    background-color: #eaf5e8;
+}
+
+.clans-toast {
+    position: fixed;
+    z-index: 200;
+    right: 20px;
+    bottom: 20px;
+    max-width: 85%;
+    padding: 12px 18px;
+    border-radius: 10px;
+    background-color: #26282c;
+    color: #fff;
+    box-shadow: 0 3px 12px #0002;
+}
+
+/* Tablet horizontal e janelas menores */
+
+@media (max-width: 1450px) {
+    .clan-products {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+@media (max-width: 1200px) {
+    .clans-content {
+        padding: 18px;
+    }
+
+    .clan-explore-list {
+        grid-template-columns: 1fr;
+    }
+
+    .clans-toast {
+        bottom: 80px;
+    }
+}
+
+/* Telefone e tablet vertical: a navegação interna vira atalhos do resumo. */
+
+@media (max-width: 899px), (max-width: 1200px) and (orientation: portrait) {
+    .clans-layout {
+        flex-direction: column;
+    }
+
+    .clans-sidebar {
+        display: none;
+    }
+
+    .clans-content {
+        padding: 12px 14px;
+        gap: 14px;
+    }
+
+    body:has(.sb-clans[data-detail="true"]) > .app-header,
+    body:has(.sb-clans[data-detail="true"]) .app-shell > .sidebar {
+        display: none;
+    }
+
+    .clan-shortcuts {
+        display: grid;
+        grid-template-columns: repeat(5, 1fr);
+        gap: 3px;
+        margin-top: 4px;
+    }
+
+    .clan-shortcuts a {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        min-width: 0;
+        min-height: 44px;
+        padding: 8px 2px;
+        border-radius: 8px;
+        background-color: #e8e9ee;
+        color: #34363b;
+        font-size: 14px;
+        font-weight: 500;
+        text-align: center;
+        overflow-wrap: anywhere;
+    }
+
+    .clan-summary {
+        padding: 16px;
+    }
+
+    .clan-summary-avatar {
+        width: 88px;
+    }
+
+    .clan-summary-avatar .clan-emblem {
+        min-height: 88px;
+    }
+
+    .clan-summary-top {
+        gap: 10px;
+        flex-wrap: wrap;
+    }
+
+    .clan-summary-name {
+        min-width: 110px;
+    }
+
+    .clan-level {
+        padding: 8px;
+    }
+
+    .clan-heading h1 {
+        font-size: 23px;
+    }
+
+    .clan-heading .clan-actions {
+        margin-left: auto;
+    }
+
+    .clan-editor {
+        grid-template-columns: 1fr;
+        justify-items: center;
+    }
+
+    .clan-editor-tools {
+        width: 100%;
+    }
+
+    .clan-own-rank {
+        bottom: -12px;
+    }
+
+    .clan-form > .clan-primary,
+    .clan-form > .clan-danger {
+        align-self: stretch;
+    }
+
+    body:has(.sb-clans[data-detail="true"]) .clans-toast {
+        bottom: 18px;
+    }
+}
+
+@media (max-width: 480px) {
+    .clans-content {
+        padding: 10px 12px;
+    }
+
+    .clan-summary {
+        gap: 12px;
+        padding: 13px;
+    }
+
+    .clan-summary-avatar {
+        width: 78px;
+    }
+
+    .clan-summary-avatar .clan-emblem {
+        min-height: 78px;
+        font-size: 20px;
+    }
+
+    .clan-summary .clan-actions {
+        gap: 5px;
+    }
+
+    .clan-summary .clan-actions a {
+        min-height: 34px;
+        padding: 6px 8px;
+        font-size: 13px;
+    }
+
+    .clan-shortcuts a {
+        font-size: 12px;
+    }
+
+    .clan-level {
+        font-size: 13px;
+    }
+
+    .clan-level small {
+        font-size: 12px;
+    }
+
+    .clan-task {
+        padding: 10px;
+        gap: 9px;
+        flex-wrap: wrap;
+    }
+
+    .clan-task .clan-grade {
+        width: 34px;
+        height: 34px;
+        font-size: 17px;
+    }
+
+    .clan-task-copy {
+        min-width: 130px;
+    }
+
+    .clan-task button {
+        margin-left: auto;
+        min-height: 34px;
+        font-size: 13px;
+    }
+
+    .clan-rank-row,
+    .clan-own-rank {
+        gap: 8px;
+        padding: 8px 4px;
+    }
+
+    .clan-rank-position {
+        width: 26px;
+        font-size: 18px;
+    }
+
+    .clan-rank-row .clan-emblem,
+    .clan-own-rank .clan-emblem {
+        width: 48px;
+        height: 48px;
+    }
+
+    .clan-rank-tier {
+        font-size: 13px;
+    }
+
+    .clan-member {
+        gap: 8px;
+        flex-wrap: wrap;
+    }
+
+    .clan-member .clan-actions {
+        margin-left: auto;
+    }
+
+    .clan-member button {
+        padding: 6px 9px;
+        font-size: 13px;
+    }
+
+    .clan-discover-card {
+        padding: 13px;
+    }
+
+    .clan-discover-head .clan-discover-meta {
+        font-size: 13px;
+    }
+
+    .clan-discover-meta small {
+        font-size: 12px;
+    }
+
+    .clan-block {
+        padding: 13px;
+    }
+
+}
+
+/* As três artes originais têm margem transparente; preserve o arquivo e ajuste a área visível. */
+.clan-rank-position img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    transform: translateY(-3px) scale(2.35);
+}
+
+.clan-skin-preview img {
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    object-fit: contain;
+}
+
+/* Subpáginas de configuração: cards da paleta do projeto. */
+.sb-clans[data-settings="true"] .clan-block,
+.sb-clans[data-settings="true"] .clan-notice,
+.sb-clans[data-settings="true"] .clan-member,
+.sb-clans[data-settings="true"] .clan-field,
+.sb-clans[data-settings="true"] .clan-metrics,
+.sb-clans[data-settings="true"] .clan-editor {
+    background-color: var(--gray-light);
+    padding: 14px;
+    border-radius: 12px;
+    border: none;
+}
+
+.sb-clans[data-settings="true"] .clan-member {
+    margin-bottom: 8px;
+}
+
+.sb-clans[data-settings="true"] .clan-field input,
+.sb-clans[data-settings="true"] .clan-field select,
+.sb-clans[data-settings="true"] .clan-field textarea,
+.sb-clans[data-settings="true"] .clan-member select {
+    background-color: var(--content);
+}
+
+.sb-clans[data-settings="true"] .clan-member button:not(.clan-primary),
+.sb-clans[data-settings="true"] .clan-editor-tools button:not(.clan-primary):not([data-color]) {
+    background-color: var(--content);
+}
+
+/* A pesquisa de clãs/membros passa para a página quando há um clã ativo. */
+.app-header[data-clan-owned="true"] .logo .search,
+.app-header[data-clan-owned="true"] .search-toggle,
+.app-header[data-clan-header="true"][data-clan-management="false"] .settings {
+    display: none !important;
+}
+
+.app-header[data-clan-header="true"] .notif,
+.app-header[data-clan-management="true"] .settings {
+    display: flex !important;
+}
+
+.app-header[data-clan-header="true"] .notif {
+    position: relative;
+}
+
+.app-header .notif[data-clan-count]::after {
+    content: attr(data-clan-count);
+    position: absolute;
+    top: 0;
+    right: 0;
+    min-width: 16px;
+    height: 16px;
+    padding: 0 3px;
+    border-radius: 12px;
+    background-color: var(--green-main);
+    color: white;
+    font-size: 11px;
+    line-height: 16px;
+    text-align: center;
+}
+
+/* Loja: mesma divisão do viewer de Skins; apenas o catálogo rola. */
+@media (min-width: 851px) and (max-width: 1200px) {
+    .clan-shop-layout {
+        grid-template-columns: minmax(235px, 1fr) minmax(0, 1.65fr);
+        gap: 10px;
+    }
+
+}
+
+@media (max-width: 850px) {
+    .clan-shop-layout {
+        grid-template-columns: 1fr;
+        grid-template-rows: 350px minmax(0, 1fr);
+        gap: 10px;
+    }
+
+    .clan-settings-list {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Altura curta: o scroll geral garante acesso a todos os produtos. */
+@media (max-width: 850px) and (max-height: 739px) {
+    .sb-clans[data-shop="true"] .clans-content {
+        overflow-y: auto;
+    }
+
+    .clan-shop-layout {
+        flex: none;
+        grid-template-rows: 260px auto;
+    }
+
+    .clan-shop-items,
+    .clan-products {
+        overflow: visible;
+    }
+}

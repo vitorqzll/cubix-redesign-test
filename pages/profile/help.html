@@ -1,0 +1,152 @@
+<section class="page page--profile-help navigation-page" data-page="profile-help">
+  <a href="#profile">Voltar</a>
+  <h1>Ajuda e suporte</h1>
+
+  <div class="content">
+    <input type="radio" name="help-tab" id="help-faq" checked>
+    <input type="radio" name="help-tab" id="help-new">
+    <input type="radio" name="help-tab" id="help-tickets">
+
+    <div class="topbar">
+      <label for="help-faq">Perguntas frequentes</label>
+      <label for="help-new">Enviar chamado</label>
+      <label for="help-tickets">Meus chamados</label>
+    </div>
+
+    <div class="panels">
+      <div class="faq">
+        <details>
+          <summary>Como adiciono um amigo?</summary>
+          <p>Acesse Chat, Amizades e procure pelo nome de usuário do jogador que deseja adicionar.</p>
+        </details>
+
+        <details>
+          <summary>Como entro em um clã?</summary>
+          <p>Acesse Chat, Clãs, explore os clãs disponíveis e envie uma solicitação de entrada.</p>
+        </details>
+
+        <details>
+          <summary>Meu jogo não abre. O que faço?</summary>
+          <p>Verifique sua conexão com a internet e atualize a página. Se o problema persistir, entre em contato com o suporte.</p>
+        </details>
+
+        <details>
+          <summary>Esqueci minha senha.</summary>
+          <p>Na tela de autenticação, selecione a opção de recuperação de senha e siga as instruções.</p>
+        </details>
+
+        <details>
+          <summary>Como denunciar um problema?</summary>
+          <p>Acesse Enviar chamado e selecione a categoria Denúncia ou Bug, dependendo do problema encontrado.</p>
+        </details>
+
+        <details>
+          <summary>Como denunciar um jogador?</summary>
+          <p>Acesse o perfil do jogador, abra as opções disponíveis e selecione Denunciar jogador.</p>
+        </details>
+
+        <details>
+          <summary>Como altero minhas informações de perfil?</summary>
+          <p>Acesse Perfil e selecione Editar perfil para personalizar suas informações.</p>
+        </details>
+
+        <details>
+          <summary>Como altero minha senha?</summary>
+          <p>Acesse Perfil, Conta e segurança e selecione Alterar senha.</p>
+        </details>
+
+        <details>
+          <summary>Como protejo minha conta?</summary>
+          <p>Utilize uma senha exclusiva, configure um e-mail de recuperação e ative a autenticação em dois fatores.</p>
+        </details>
+
+        <details>
+          <summary>O que fazer se alguém acessar minha conta?</summary>
+          <p>Altere sua senha imediatamente. Caso não consiga acessar sua conta, utilize a recuperação de senha e entre em contato com o suporte.</p>
+        </details>
+
+        <details>
+          <summary>O que são Cubbies?</summary>
+          <p>Cubbies são a moeda virtual da plataforma, utilizada para adquirir itens e participar de determinados recursos.</p>
+        </details>
+
+        <details>
+          <summary>Minha recarga não foi recebida. O que faço?</summary>
+          <p>Verifique a confirmação do pagamento. Caso o saldo não seja atualizado, envie um chamado na categoria Recarga com as informações da transação.</p>
+        </details>
+
+        <details>
+          <summary>Como personalizo meu avatar?</summary>
+          <p>Acesse a página Skins para explorar as opções de personalização disponíveis.</p>
+        </details>
+
+        <details>
+          <summary>Como contribuo com meu clã?</summary>
+          <p>Você pode contribuir realizando tarefas e efetuando doações de acordo com as regras e limites do clã.</p>
+        </details>
+
+        <details>
+          <summary>Limpar o armazenamento exclui minha conta?</summary>
+          <p>Não. A limpeza de cache da plataforma remove arquivos temporários sem excluir sua conta, seus itens ou seu progresso salvo no servidor.</p>
+        </details>
+
+        <details>
+          <summary>Como altero o tema da plataforma?</summary>
+          <p>Acesse Perfil, Aparência, selecione o tema desejado e aplique as alterações.</p>
+        </details>
+
+        <details>
+          <summary>Como altero o idioma?</summary>
+          <p>Acesse Perfil, Idioma e selecione o idioma de sua preferência.</p>
+        </details>
+
+        <details>
+          <summary>Como envio uma sugestão?</summary>
+          <p>Acesse Enviar chamado, selecione a categoria Sugestão e descreva sua ideia.</p>
+        </details>
+
+        <details>
+          <summary>Como acompanho meus chamados?</summary>
+          <p>Acesse Meus chamados para consultar suas solicitações e verificar a situação de cada atendimento.</p>
+        </details>
+
+        <details>
+          <summary>Como excluo minha conta?</summary>
+          <p>Acesse Perfil, Conta e segurança e consulte as instruções disponíveis na opção de exclusão de conta.</p>
+        </details>
+      </div>
+
+      <div class="new-ticket">
+        <label class="input">
+          <span>Categoria</span>
+          <select name="category">
+            <option value="" disabled selected>Selecione uma categoria</option>
+            <option value="account">Conta</option>
+            <option value="recharge">Recarga</option>
+            <option value="bug">Bug</option>
+            <option value="report">Denúncia</option>
+            <option value="suggestion">Sugestão</option>
+            <option value="other">Outros</option>
+          </select>
+        </label>
+
+        <label class="input">
+          <span>Título</span>
+          <input type="text" name="subject" placeholder="Informe o assunto" minlength="4" maxlength="100" required>
+        </label>
+
+        <label class="input">
+          <span>Descrição</span>
+          <textarea name="description" placeholder="Descreva sua solicitação..." minlength="10" maxlength="2000" required></textarea>
+        </label>
+
+        <button type="button" data-help-submit>Enviar chamado</button>
+      </div>
+
+      <div class="tickets">
+        <p>Você ainda não possui chamados.</p>
+        <label for="help-new" class="button">Criar chamado</label>
+      </div>
+    </div>
+  </div>
+</section>

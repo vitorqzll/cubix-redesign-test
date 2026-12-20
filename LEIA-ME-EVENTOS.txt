@@ -1,0 +1,45 @@
+STARBLOCKY — IMPLEMENTAÇÃO DA ÁREA DE EVENTOS
+
+COMO INSTALAR
+1. Faça uma cópia de segurança do seu protótipo atual.
+2. Extraia este ZIP na pasta que contém o index.html do seu projeto,
+   permitindo substituir apenas os arquivos do pacote.
+3. Não substitua o index.html, global.css, navigation.js, router.js ou page-hooks.js.
+   Eles já possuem as rotas e o menu necessários na base Cubix-Redesign-Navegacao.
+4. Abra o index.html pelo Live Server, como você já faz, e clique em Eventos.
+   Rotas de teste:
+   #eventos
+   #eventos/novidades
+   #eventos/torneios
+   #eventos/torneio/torneio-2 (duplas)
+   #eventos/torneio/torneio-1 (individual)
+
+ARQUIVOS
+- pages/eventos.html e pages/eventos/: listas e páginas individuais.
+- css/pages/eventos.css: estilos exclusivos, aninhados, como no seu CSS.
+- js/data/eventos.js: dados demonstrativos, títulos, prazos, regras e banners.
+- js/data/eventos-state.js: lógica local para testar os estados das atividades.
+- js/pages/eventos.js: preenche os HTMLs e controla as interações.
+- tests/eventos-state.test.js: testes adicionais para os estados demonstrativos.
+
+BANNERS
+Crie a pasta assets/events/ e salve as artes originais nela.
+No arquivo js/data/eventos.js, altere banner: "" para, por exemplo,
+banner: "./assets/events/copa-duplas.png".
+Use nomes de arquivo com letras, números, hífens ou underline. Proporção sugerida 3:1.
+Os arquivos de imagem não estão incluídos; a interface mostra um placeholder quando não há arte.
+
+IMPORTANTE
+Este é um protótipo LOCAL, baseado no layout aprovado. Todos os dados estão no JS.
+Os prazos são textos de exemplo, não cronômetros reais. Recarregar limpa os estados.
+A Copa Starblocky é uma inscrição individual imediata. A Copa de duplas exige
+convite, aceite e solicitação de inscrição. Os botões de simulação são somente
+para testar a interface e nunca devem ser usados para aprovar inscrições reais.
+As roletas são gratuitas; não há pagamento ou gasto de Cubbies.
+A autorização, validação de elegibilidade, controle de vagas, prazos, recompensas,
+aprovações e convites reais precisarão ser implementados no servidor.
+Nenhuma alteração foi feita na produção.
+
+VALIDAÇÃO
+Na cópia de referência Cubix-Redesign-Navegacao, npm test: 17 testes passaram.
+A renderização visual em navegador não pôde ser verificada nesta sessão.

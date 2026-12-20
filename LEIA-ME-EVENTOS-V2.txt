@@ -1,0 +1,59 @@
+STARBLOCKY — EVENTOS V2
+Patch dos seis layouts monocolor aprovados
+
+INSTALAÇÃO
+1. Faça uma cópia da pasta do seu protótipo (especialmente css/pages/eventos.css,
+   se você fez ajustes depois do pacote Starblocky-Eventos.zip).
+2. Extraia o ZIP diretamente na pasta que contém index.html, substituindo os
+   arquivos com os mesmos nomes quando o Windows perguntar.
+3. Abra index.html pelo Live Server. Se já estiver aberto, atualize com Ctrl+F5.
+
+O pacote pressupõe que a versão Starblocky-Eventos.zip anterior já foi instalada.
+Não substitui index.html, global.css, navigation.js, router.js, routes.js,
+page-hooks.js, páginas de Perfil, Chat, Jogos, Skins, Novidades ou Torneios.
+Não precisa instalar bibliotecas. Não é um deploy de produção.
+
+ROTAS PARA TESTAR
+#eventos/evento/evento-1 — Roleta gratuita de percurso (12 casas)
+#eventos/evento/evento-2 — Trilha de missões (6 etapas)
+#eventos/evento/evento-3 — Check-in (7 dias)
+#eventos/evento/evento-4 — Coleta e troca
+#eventos/evento/evento-5 — Desafio coletivo
+#eventos/evento/evento-6 — Progressão permanente
+
+ARQUIVOS DO PATCH
+pages/eventos/evento.html      — seis seções de HTML com templates
+css/pages/eventos.css          — CSS aninhado e isolado na área Eventos, cinza
+js/data/eventos.js             — dados demonstrativos dos eventos e recompensas
+js/data/eventos-state.js       — regras de estado local e resgates
+js/pages/eventos.js            — hook já existente, direciona os detalhes
+js/pages/eventos-activity.js   — novo módulo de interação dos seis layouts
+tests/eventos-state.test.js    — testes de estados demonstrativos
+
+ARTES
+As silhuetas são CSS provisório, em escala de cinza. O designer pode substituir
+por artes originais depois:
+- Banner: em js/data/eventos.js, coloque banner: "./assets/events/banner.png".
+- Recompensa: acrescente image: "./assets/events/recompensa.png" ao objeto
+  correspondente. Na missão, use o campo image no objeto da missão.
+- São aceitos PNG, WEBP, JPG e JPEG em assets/. Não há imagens de terceiros.
+- O layout da roleta usa 12 casas e a trilha das missões usa 6 etapas; mantenha
+  essas quantidades ao montar uma atividade com estes templates.
+
+COMPORTAMENTO
+A roleta tem uma tentativa gratuita (chances iguais neste protótipo), sem moeda
+real ou paga. É possível pular a animação. Check-in resgata o dia disponível,
+missões só resgatam tarefas concluídas, trocas verificam saldo e descontam
+fragmentos fictícios, metas coletivas verificam os marcos e a jornada verifica
+os níveis. Cada recompensa só pode ser resgatada uma vez durante a sessão.
+
+Todos os dados, progresso, datas e resultados são DEMONSTRATIVOS. Os estados
+sobrevivem à navegação, mas reiniciam quando a página inteira é recarregada.
+Não há compras, recompensas, registro de contribuições ou inscrições reais.
+O servidor deverá controlar as operações de produção.
+
+VALIDAÇÃO
+Na cópia de referência com o patch, 20 testes automatizados passaram,
+incluindo testes de rotas, estados de resgate e inscrição em torneios.
+Os módulos JavaScript passaram na verificação de sintaxe.
+O navegador completo não estava disponível para verificar o layout visual.
